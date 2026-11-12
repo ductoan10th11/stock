@@ -370,6 +370,14 @@ INPUT ./images/features_by_label.png
 INPUT ./images/features_by_label.png
 INPUT ./images/walk_forward.png
 INPUT ./images/walk_forward.png
+INPUT ./images/confusion_matrix.png
+INPUT ./images/confusion_matrix.png
+INPUT ./images/overfitting.png
+INPUT ./images/overfitting.png
+INPUT ./images/f1_by_year.png
+INPUT ./images/f1_by_year.png
+INPUT ./images/feature_importance.png
+INPUT ./images/feature_importance.png
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  29 OCT 2026 21:51
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  12 NOV 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1084,13 +1084,8 @@ Underfull \hbox (badness 2142) in paragraph at lines 50--50
  []
 
 
-Underfull \hbox (badness 5260) in paragraph at lines 50--50
-[]|\TU/TimesNewRoman(0)/m/n/10.95 Huấn luyện Hồi quy Logistic,
- []
-
-
-Underfull \hbox (badness 1005) in paragraph at lines 50--50
-\TU/TimesNewRoman(0)/m/n/10.95 Rừng ngẫu nhiên, XGBoost với
+Underfull \hbox (badness 10000) in paragraph at lines 50--50
+\TU/TimesNewRoman(0)/m/n/10.95 Random Forest, XGBoost với
  []
 
 [1
@@ -1126,4 +1121,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  89i,11n,97p,481b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on phan-cong.pdf (3 pages).
+Output written on phan-cong.xdv (3 pages, 29808 bytes).

@@ -1,27 +1,33 @@
 # Fdb version 4
-["xdvipdfmx"] 1793285292.31037 "dong-gop.xdv" "dong-gop.pdf" "dong-gop" 1793285293.13634 0
-  "dong-gop.xdv" 1793285292.25117 9516 35d68cb9eedb30eed16f16a5f7a009fe "xelatex"
+["xdvipdfmx"] 1794496869.21394 "dong-gop.xdv" "dong-gop.pdf" "dong-gop" 1794496870.35039 0
+  "dong-gop.xdv" 1794496869.15126 37696 7dcb8043aaa260d27b8687cb75dffc99 "xelatex"
   (generated)
   "dong-gop.pdf"
   (rewritten before read)
-["xelatex"] 1793285289.73927 "dong-gop.tex" "dong-gop.xdv" "dong-gop" 1793285293.13487 0
+["xelatex"] 1794496866.45331 "dong-gop.tex" "dong-gop.xdv" "dong-gop" 1794496870.34895 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm" 1246382020 996 a18840b13b499c08ac2de96a99eda4bc ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm" 1246382020 928 2dc8d444221b7a635bb58038579b861a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1246382020 908 2921f8a10601f252058503cc6570e581 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmex10.tfm" 1136768653 992 662f679a0b3d2d53c1b94050fdaa3f50 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm" 1136768653 1528 abec98dbc43e172678c11b3b9031252a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm" 1136768653 1524 4414a8315f39513458b80dfc63bff03a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1136768653 1512 f21f83efb36853c0b70002322c1ab3ad ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm" 1136768653 1520 eccf95517727cb11801f4f1aee3a21b4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm" 1136768653 1524 d89e2d087a9828407a196f428428ef4a ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr6.tfm" 1136768653 1300 b62933e007d01cfd073f79b963c01526 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr8.tfm" 1136768653 1292 21c1c5bfeaebccffdb478fd231a0997d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm" 1136768653 1292 6b21b9c2c7bebb38aa2273f7ca0fb3af ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1136768653 1124 6c73e740cf17375f03eec0ee63599741 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm" 1136768653 1116 25a7bf822c58caf309a702ef79f4afbb ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/babel-vietnamese/vietnamese.ldf" 1451601539 5682 4c316f1620fa004601754fb032466a9b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty" 1773085155 147019 a132d5463be1676209afefa6c8d009c6 ""
@@ -177,10 +183,11 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1793111822 5948572 1a61b576b12bc32dfb907f6b2b3a4bd1 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "dong-gop.aux" 1793285292.24999 974 0a328436b943f6ebef30655502f809b3 "xelatex"
-  "dong-gop.out" 1793285292.25081 148 4a38169450837743ea7d08177909e73f "xelatex"
-  "dong-gop.tex" 1793285279.1559 1437 422148963af329b2621359c75cba1c4e ""
-  "images/commit.png" 1793285013.49168 938281 dcccfbd34936136795b5b5e4dfd5b0e5 ""
+  "dong-gop.aux" 1794496869.15025 1842 ae1a986abda8dd825f73f7923f30871e "xelatex"
+  "dong-gop.out" 1794496869.15091 148 4a38169450837743ea7d08177909e73f "xelatex"
+  "dong-gop.tex" 1794496856.61503 5483 785f4de8ab20a895f13a2bc6d525f10b ""
+  "images/commit-after-29-10.png" 1794495878.81834 353819 3ea81400e47bcb72713a84b54641b291 ""
+  "images/commit.png" 1793285595.57513 934006 c9d9042a00e41b3dfb44ac881e95f79e ""
   "preamble.tex" 1793285279.15488 6148 5ab6ee08ee15eaec7ad963317e03bee7 ""
   (generated)
   "dong-gop.aux"

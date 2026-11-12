@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  29 OCT 2026 21:53
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  12 NOV 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1073,22 +1073,50 @@ Package hyperref Info: Link coloring OFF on input line 6.
 
 File: images/commit.png Graphic file (type bmp)
 <images/commit.png>
+File: images/commit-after-29-10.png Graphic file (type bmp)
+<images/commit-after-29-10.png>
+ [1
 
+
+]
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
-Underfull \hbox (badness 1490) in paragraph at lines 35--35
+Underfull \hbox (badness 1490) in paragraph at lines 42--42
 []|\TU/TimesNewRoman(0)/m/n/13 Pipeline tiền xử lý, hình EDA và walk-
  []
 
 
-Underfull \hbox (badness 1242) in paragraph at lines 35--35
+Underfull \hbox (badness 1242) in paragraph at lines 42--42
 \TU/TimesNewRoman(0)/m/n/13 forward, nội dung và bản dịch PDF của
  []
 
-[1
+[2]
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+[]|\TU/TimesNewRoman(0)/m/n/13 Huấn luyện Logistic Regression,
+ []
 
 
-] [2] [3] [4] (./dong-gop.aux)
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/TimesNewRoman(0)/m/n/13 Random Forest, XGBoost và mô
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/TimesNewRoman(0)/m/n/13 hình cơ sở bằng walk-forward
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+\TU/TimesNewRoman(0)/m/n/13 (\TU/Menlo(0)/m/n/13 train_models.py\TU/TimesNewRom
+an(0)/m/n/13 ); phân tích kết
+ []
+
+
+Underfull \hbox (badness 4416) in paragraph at lines 94--94
+[]|\TU/TimesNewRoman(0)/m/n/13 Triển khai backtest, thông báo qua
+ []
+
+[3] [4] (./dong-gop.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1098,19 +1126,16 @@ L3 programming layer <2026-01-19>
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 1.0pt have occurred.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `dong-gop.out' has not changed.
 (rerunfilecheck)             Checksum: 4A38169450837743EA7D08177909E73F;148.
  ) 
 Here is how much of TeX's memory you used:
- 28858 strings out of 468168
- 575943 string characters out of 5432814
- 1217891 words of memory out of 5000000
- 57088 multiletter control sequences out of 15000+600000
+ 28870 strings out of 468168
+ 576327 string characters out of 5432814
+ 1225891 words of memory out of 5000000
+ 57099 multiletter control sequences out of 15000+600000
  636737 words of font info for 108 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  89i,11n,97p,480b,466s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on dong-gop.pdf (4 pages).
+Output written on dong-gop.xdv (4 pages, 37696 bytes).

@@ -142,13 +142,8 @@ Chúng em xin chân thành cảm ơn!
   \rowcolor{black!8}\textbf{STT} & \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \hline
   1 & AUC   & Area Under the Curve -- Diện tích dưới đường cong ROC \\ \hline
   2 & CV    & Cross-Validation -- Kiểm định chéo \\ \hline
-  3 & EDA   & Exploratory Data Analysis -- Phân tích khám phá dữ liệu \\ \hline
-  4 & KNN   & K-Nearest Neighbors -- K láng giềng gần nhất \\ \hline
-  5 & ML    & Machine Learning -- Học máy \\ \hline
-  6 & RF    & Random Forest -- Rừng ngẫu nhiên \\ \hline
-  7 & RMSE  & Root Mean Squared Error -- Căn bậc hai sai số bình phương trung bình \\ \hline
-  8 & ROC   & Receiver Operating Characteristic \\ \hline
-  9 & SVM   & Support Vector Machine -- Máy vectơ hỗ trợ \\ \hline
+  3 & ROC   & Receiver Operating Characteristic \\ \hline
+  4 & SVM   & Support Vector Machine -- Máy vectơ hỗ trợ \\ \hline
 \end{tabularx}
 \end{center}
 
@@ -185,7 +180,7 @@ với các chiến lược cơ sở.
         EMA, RSI, MACD, Bollinger Bands); phát biểu bài toán phân loại xu hướng.
   \item Thu thập dữ liệu giá lịch sử của bốn mã và tính các chỉ báo kỹ thuật
         làm đặc trưng.
-  \item Huấn luyện Hồi quy Logistic, Rừng ngẫu nhiên, XGBoost với kiểm định
+  \item Huấn luyện Logistic Regression, Random Forest, XGBoost với kiểm định
         walk-forward; so sánh với chiến lược mua và nắm giữ, dự đoán ngẫu nhiên.
   \item Đánh giá bằng Accuracy, F1, ROC-AUC và lợi nhuận mô phỏng (backtest
         đơn giản); thảo luận giới hạn của việc dự đoán giá và nguy cơ quá khớp.
@@ -204,7 +199,7 @@ nến 1 giờ là phần mở rộng nếu còn thời gian.
 \section*{4. Phương pháp thực hiện}
 Dữ liệu nến được thu thập bằng mã Python từ API biểu đồ của DNSE (Entrade),
 làm sạch, tính 25 đặc trưng kỹ thuật và gán nhãn theo lợi suất của phiên kế
-tiếp. Các mô hình Hồi quy Logistic, Rừng ngẫu nhiên và XGBoost được huấn
+tiếp. Các mô hình Logistic Regression, Random Forest và XGBoost được huấn
 luyện và đánh giá bằng walk-forward với cửa sổ mở rộng, thang đo Accuracy,
 F1 (macro), ROC-AUC (một-đối-còn-lại, macro) và backtest chỉ mua. Công cụ sử
 dụng: Python, Pandas, NumPy, Scikit-learn, XGBoost.
@@ -274,18 +269,17 @@ Dự đoán hướng biến động giá bằng chỉ báo kỹ thuật và họ
 cứu nhiều trên các thị trường khác nhau. Theo phần tóm tắt của các tác giả:
 \begin{itemize}
   \item Kara và cộng sự \cite{kara2011} dự đoán hướng biến động hằng ngày của
-        chỉ số Istanbul Stock Exchange National 100 bằng mạng nơ-ron nhân tạo
+        chỉ số Istanbul Stock Exchange National 100 bằng Artificial Neural Network
         và SVM với 10 chỉ báo kỹ thuật làm đầu vào; độ chính xác trung bình
-        của mạng nơ-ron đạt khoảng 75,74\%, của SVM khoảng 71,52\%.
+        của Neural Network đạt khoảng 75,74\%, của SVM khoảng 71,52\%.
   \item Patel và cộng sự \cite{patel2015} dùng 10 tham số kỹ thuật tính từ giá
         mở cửa, cao nhất, thấp nhất, đóng cửa của hai cổ phiếu (Reliance
         Industries, Infosys) và hai chỉ số (CNX Nifty, S\&P BSE Sensex) của Ấn
-        Độ giai đoạn 2003--2012, với các mô hình Naive Bayes, mạng nơ-ron, SVM
-        và Rừng ngẫu nhiên. Kết quả cho thấy hiệu năng của cả bốn mô hình đều
+        Độ giai đoạn 2003--2012, với các mô hình Naive Bayes, Neural Network, SVM
+        và Random Forest. Kết quả cho thấy hiệu năng của cả bốn mô hình đều
         tăng khi các tham số kỹ thuật được biểu diễn dưới dạng ``xu hướng xác
         định'' (trend deterministic).
-  \item Krauss và cộng sự \cite{krauss2017} so sánh mạng nơ-ron sâu, cây tăng
-        cường độ dốc, rừng ngẫu nhiên và các tổ hợp của chúng trên các cổ phiếu
+  \item Krauss và cộng sự \cite{krauss2017} so sánh Deep Neural Network, Gradient-Boosted Trees, Random Forest và các tổ hợp của chúng trên các cổ phiếu
         thuộc S\&P 500 (1992--2015), đầu vào là lợi suất các phiên trước. Tổ hợp
         đơn giản của ba mô hình cho lợi suất trên 0,45\% mỗi ngày (với $k=10$)
         trước chi phí giao dịch; tuy nhiên lợi nhuận giảm dần và có lúc âm ở
@@ -375,8 +369,8 @@ Chỉ số $\%B$ cho biết giá nằm ở đâu trong dải, độ rộng dải
 
 \section{Cơ sở lý thuyết các thuật toán sử dụng}
 
-\subsection{Thuật toán 1: Hồi quy Logistic}
-Với bài toán $K=3$ lớp, hồi quy Logistic (dạng đa thức, hàm softmax) ước lượng
+\subsection{Thuật toán 1: Logistic Regression}
+Với bài toán $K=3$ lớp, Logistic Regression (dạng đa thức, hàm softmax) ước lượng
 xác suất mẫu $\mathbf{x}$ thuộc lớp $k$ \cite{hastie2009}:
 \begin{equation}
   P(y=k \mid \mathbf{x})=\frac{e^{\mathbf{w}_k^{\top}\mathbf{x}+b_k}}
@@ -392,8 +386,8 @@ Tham số được chọn để cực tiểu hóa hàm mất mát entropy chéo 
 Siêu tham số chính là $C$: $C$ nhỏ điều chuẩn mạnh (mô hình đơn giản, ít quá khớp),
 $C$ lớn điều chuẩn yếu. Mô hình tuyến tính, dễ diễn giải và cần chuẩn hóa đặc trưng.
 
-\subsection{Thuật toán 2: Rừng ngẫu nhiên}
-Rừng ngẫu nhiên \cite{breiman2001} kết hợp nhiều cây quyết định, mỗi cây được huấn
+\subsection{Thuật toán 2: Random Forest}
+Random Forest \cite{breiman2001} kết hợp nhiều Decision Tree, mỗi cây được huấn
 luyện trên một mẫu bootstrap của tập huấn luyện và tại mỗi nút chỉ xét một tập con
 ngẫu nhiên các đặc trưng. Mỗi cây chọn phép tách làm giảm nhiều nhất độ tạp
 Gini $G=1-\sum_k p_k^2$; dự đoán cuối là trung bình xác suất lớp của các cây. Việc
@@ -403,8 +397,8 @@ Các siêu tham số chính: số cây (\texttt{n\_estimators}), độ sâu tố
 trưng xét tại mỗi nút (\texttt{max\_features}).
 
 \subsection{Thuật toán 3: XGBoost}
-XGBoost \cite{chen2016} là thuật toán tăng cường độ dốc (gradient boosting) trên
-cây quyết định: các cây được thêm lần lượt, mỗi cây sửa sai số của tổ hợp trước.
+XGBoost \cite{chen2016} là thuật toán Gradient Boosting trên
+Decision Tree: các cây được thêm lần lượt, mỗi cây sửa sai số của tổ hợp trước.
 Hàm mục tiêu gồm mất mát và phạt độ phức tạp của cây:
 \begin{equation}
   \mathcal{L}=\sum_{i=1}^{N} \ell(y_i,\hat{y}_i)+\sum_{m}\Omega(f_m),\qquad
@@ -448,8 +442,7 @@ $0{,}1\%$ khi bán. Kết quả được so với chiến lược mua và nắm 
 Chương này giới thiệu bài toán dự đoán xu hướng giá cổ phiếu, tóm tắt một số
 công trình liên quan và chỉ ra điểm khác của đề tài. Chương cũng trình bày đặc
 điểm của chuỗi giá (không dừng, nhiều nhiễu, khó dự đoán), các chỉ báo kỹ thuật
-SMA, EMA, MACD, RSI, Bollinger Bands dùng làm đặc trưng, nguyên lý của Hồi quy
-Logistic, Rừng ngẫu nhiên, XGBoost và các chỉ số đánh giá. Chương~\ref{chap:phuongphap}
+SMA, EMA, MACD, RSI, Bollinger Bands dùng làm đặc trưng, nguyên lý của Logistic Regression, Random Forest, XGBoost và các chỉ số đánh giá. Chương~\ref{chap:phuongphap}
 sẽ phát biểu bài toán cụ thể, lựa chọn thuật toán, mô hình cơ sở và quy trình
 huấn luyện.
 
@@ -518,13 +511,13 @@ Dữ liệu của mỗi mã có khoảng 2\,000--2\,500 mẫu, 25 đặc trưng 
 bằng và nhiều nhiễu. Với đặc điểm đó, nhóm chọn ba thuật toán có độ phức tạp tăng
 dần để quan sát việc tăng độ phức tạp có thực sự giúp ích hay chỉ gây quá khớp:
 \begin{itemize}
-  \item \textbf{Hồi quy Logistic:} mô hình tuyến tính, ít tham số nên ít quá khớp
+  \item \textbf{Logistic Regression:} mô hình tuyến tính, ít tham số nên ít quá khớp
         trên dữ liệu nhỏ và nhiều nhiễu, cho xác suất để tính ROC-AUC, dễ diễn
         giải hệ số của từng chỉ báo.
-  \item \textbf{Rừng ngẫu nhiên:} học được quan hệ phi tuyến và tương tác giữa các
+  \item \textbf{Random Forest:} học được quan hệ phi tuyến và tương tác giữa các
         chỉ báo, không cần chuẩn hóa đặc trưng, ổn định nhờ lấy trung bình nhiều
         cây, cho độ quan trọng của đặc trưng để phân tích.
-  \item \textbf{XGBoost:} tăng cường độ dốc có điều chuẩn, thường cho kết quả tốt
+  \item \textbf{XGBoost:} Gradient Boosting có điều chuẩn, thường cho kết quả tốt
         trên dữ liệu dạng bảng cỡ vừa, có nhiều siêu tham số để kiểm soát quá khớp.
 \end{itemize}
 SVM cũng là thuật toán được gợi ý; nhóm để dành làm thử nghiệm bổ sung ở giai đoạn
@@ -558,7 +551,7 @@ Mỗi mã cổ phiếu được huấn luyện riêng với quy trình sau (Hìn
         kiểm định để chọn siêu tham số; sau đó huấn luyện lại trên toàn bộ tập huấn
         luyện của fold và dự đoán khối kiểm tra. Khối kiểm tra không bao giờ được
         dùng để chọn bất cứ thứ gì.
-  \item Bộ chuẩn hóa \texttt{StandardScaler} (cho Hồi quy Logistic) nằm trong
+  \item Bộ chuẩn hóa \texttt{StandardScaler} (cho Logistic Regression) nằm trong
         \texttt{Pipeline} \cite{pedregosa2011} nên luôn được khớp lại trên tập huấn
         luyện của từng fold; \texttt{random\_state} cố định là 42.
   \item Gộp dự đoán các khối kiểm tra theo thứ tự thời gian để tính các chỉ số và
@@ -587,7 +580,7 @@ Mỗi mã cổ phiếu được huấn luyện riêng với quy trình sau (Hìn
   \label{fig:quytrinhhuanluyen}
 \end{figure}
 
-Đoạn mã~\ref{lst:pipeline} minh họa cách chia fold và Pipeline cho Hồi quy Logistic.
+Đoạn mã~\ref{lst:pipeline} minh họa cách chia fold và Pipeline cho Logistic Regression.
 
 \needspace{8\baselineskip}
 \begin{lstlisting}[caption={Chia walk-forward và Pipeline (minh họa)},label={lst:pipeline}]
@@ -632,7 +625,7 @@ nhỏ hơn mức dao động.
 
 \section{Kết luận chương 2}
 Chương này phát biểu bài toán phân loại ba lớp cho từng mã cổ phiếu, đặt mục tiêu
-theo các mức tham chiếu, chọn Hồi quy Logistic, Rừng ngẫu nhiên và XGBoost cùng ba
+theo các mức tham chiếu, chọn Logistic Regression, Random Forest và XGBoost cùng ba
 mô hình cơ sở, và mô tả quy trình huấn luyện walk-forward không rò rỉ dữ liệu cùng
 các chỉ số đánh giá. Chương~\ref{chap:thucnghiem} trình bày dữ liệu và kết quả thực nghiệm.
 
@@ -872,8 +865,7 @@ ACF) của chuỗi lợi suất ngày từ độ trễ 1 đến 20 phiên.
     hệ tuyến tính trực tiếp với lợi suất các phiên quá khứ gần nhất.
   \item Điều đó giải thích vì sao các mô hình tuyến tính đơn giản chỉ dùng độ trễ
     giá thường thất bại, và đặt ra sự cần thiết phải tích hợp các chỉ báo động lượng,
-    xu hướng và biến động phi tuyến, cùng các thuật toán phi tuyến tính như Rừng
-    ngẫu nhiên và XGBoost.
+    xu hướng và biến động phi tuyến, cùng các thuật toán phi tuyến tính như Random Forest và XGBoost.
 \end{itemize}
 
 \subsection{Quan hệ tương quan giữa các đặc trưng}
@@ -906,8 +898,8 @@ khi chuẩn hóa, được tính toán trên toàn bộ dữ liệu gộp của 
     khối lượng mang lại nguồn thông tin bổ trợ trực giao, không bị trùng lặp với
     hành động giá.
   \item \textbf{Ý nghĩa với mô hình hóa:} Hiện tượng đa cộng tuyến giữa các chỉ báo
-    xu hướng đòi hỏi Hồi quy Logistic phải sử dụng chuẩn hóa $L_2$ (Ridge penalty)
-    để ổn định trọng số; trong khi các thuật toán cây như Rừng ngẫu nhiên và XGBoost
+    xu hướng đòi hỏi Logistic Regression phải sử dụng chuẩn hóa $L_2$ (Ridge penalty)
+    để ổn định trọng số; trong khi các thuật toán cây như Random Forest và XGBoost
     vốn có cơ chế chọn ngẫu nhiên tập con đặc trưng (feature subsampling) nên sẽ ít
     bị tổn hại bởi hiện tượng này.
 \end{enumerate}
@@ -935,7 +927,7 @@ cho ba nhóm (lợi suất, động lượng, biến động) phân theo ba lớ
   \item Các đặc trưng biến động (\texttt{volat\_20}) và khối lượng (\texttt{vol\_ratio})
     có hình dạng phân phối tương đồng giữa ba nhãn; vai trò của chúng trong mô hình
     không phải là yếu tố phân tách tuyến tính trực tiếp mà là các điều kiện kích hoạt
-    phi tuyến trong cây quyết định (ví dụ: chỉ báo RSI hiệu quả hơn trong môi trường
+    phi tuyến trong Decision Tree (ví dụ: chỉ báo RSI hiệu quả hơn trong môi trường
     biến động thấp).
 \end{itemize}
 
@@ -989,9 +981,8 @@ hoặc nến vi phạm quan hệ OHLC. Các phiên biến động mạnh hợp l
 \section{Chuẩn bị dữ liệu cho mô hình}
 Toàn bộ 25 đặc trưng đều là số nên không cần mã hóa biến phân loại; nhãn
 $\{-1,0,1\}$ chỉ được ánh xạ thành $\{0,1,2\}$ khi huấn luyện XGBoost. Việc chuẩn
-hóa chỉ áp dụng cho Hồi quy Logistic bằng \texttt{StandardScaler}, được khớp trên
-tập huấn luyện của từng fold rồi áp dụng cho khối kiểm tra của fold đó; Rừng ngẫu
-nhiên và XGBoost không cần chuẩn hóa. Dữ liệu không được xáo trộn mà chia theo thời
+hóa chỉ áp dụng cho Logistic Regression bằng \texttt{StandardScaler}, được khớp trên
+tập huấn luyện của từng fold rồi áp dụng cho khối kiểm tra của fold đó; Random Forest và XGBoost không cần chuẩn hóa. Dữ liệu không được xáo trộn mà chia theo thời
 gian bằng walk-forward như ở Mục~\ref{sec:quytrinh}.
 
 Hình~\ref{fig:walkforwardthucte} minh họa trực quan cấu trúc các fold kiểm định
@@ -1061,69 +1052,357 @@ tránh chỉ số bị chi phối bởi lớp ngang. Các khung còn lại có t
 để tiếp tục huấn luyện mà không cần tái lấy mẫu.
 
 \section{Môi trường thực nghiệm}
-Toàn bộ quy trình từ thu thập, làm sạch dữ liệu, trích xuất đặc trưng đến huấn luyện
-và kiểm định mô hình được thực hiện trên môi trường điện toán cá nhân với thông số
-phần cứng và phiên bản phần mềm được liệt kê tại Bảng~\ref{tab:moitruong}.
+Mã nguồn chạy được trên cả macOS và Linux. Nhóm dùng hai máy với cấu hình ở
+Bảng~\ref{tab:moitruong}: máy phát triển macOS dùng để thu thập, tiền xử lý dữ
+liệu và huấn luyện mô hình ban đầu của từng mã (kết quả ở Mục~\ref{sec:ketqua});
+máy Linux có GPU dùng cho các thí nghiệm huấn luyện nặng hơn. Hai máy dùng chung
+phiên bản thư viện cố định trong \texttt{requirements.txt}
+(Bảng~\ref{tab:thuvien}).
 
 \begin{table}[H]
   \centering
-  \caption{Môi trường thực nghiệm phần cứng và phần mềm}
+  \caption{Cấu hình hai máy thực nghiệm}
   \label{tab:moitruong}
-  \begin{tabularx}{\textwidth}{p{3.5cm} p{4.2cm} X}
+  \begin{tabularx}{\textwidth}{p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{Thành phần} & \textbf{Cấu hình / Phiên bản} & \textbf{Mục đích sử dụng} \\
+    \textbf{Thành phần} & \textbf{Máy phát triển (macOS)} & \textbf{Máy huấn luyện (Linux)} \\
     \midrule
-    Hệ điều hành & Windows 11 Pro 64-bit & Nền tảng thực thi \\
-    Bộ vi xử lý (CPU) & Multi-core Processor (x86\_64) & Xử lý tính toán song song \\
-    Bộ nhớ trong (RAM) & 16 GB & Lưu trữ và xử lý mảng dữ liệu \\
-    Môi trường thực thi & Python 3.11.9 (\texttt{.venv}) & Phiên bản ngôn ngữ chính \\
-    \texttt{numpy} & 2.0.2 & Xử lý mảng và đại số tuyến tính \\
-    \texttt{pandas} & 2.2.3 & Xử lý chuỗi thời gian và DataFrame \\
-    \texttt{scikit-learn} & 1.5.2 & Pipeline, Logistic Regression, Random Forest \\
-    \texttt{xgboost} & 2.1.3 & Mô hình phân loại Gradient Boosting \\
-    \texttt{matplotlib} & 3.9.2 & Vẽ biểu đồ phân bố và xu hướng \\
-    \texttt{seaborn} & 0.13.2 & Vẽ ma trận tương quan (heatmap) \\
+    Hệ điều hành & macOS 27.0 & Ubuntu 26.04 \\
+    CPU & Apple M2 & Intel Core Ultra 9 285K \\
+    RAM & 16 GB & 128GB \\
+    GPU & Không dùng & NVIDIA GeForce RTX 5090 \\
+    Python & 3.14.7 (\texttt{.venv}) & 3.14 \\
+    Thư viện bổ sung & \texttt{libomp} (XGBoost yêu cầu) & Không cần \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Để đảm bảo tính tái lập (reproducibility) của toàn bộ thực nghiệm, tham số hạt giống
-ngẫu nhiên được cố định nghiêm ngặt \texttt{random\_state = 42} ở tất cả các thành phần
-có tính ngẫu nhiên (chia mẫu, khởi tạo tham số mô hình, lấy mẫu đặc trưng và túi con
-trong Random Forest và XGBoost). Hướng dẫn thiết lập môi trường và chạy lại toàn bộ mã
-nguồn được trình bày chi tiết trong Phụ lục~\ref{pl:huongdan}.
+\begin{table}[H]
+  \centering
+  \caption{Phiên bản thư viện Python dùng chung cho hai máy}
+  \label{tab:thuvien}
+  \begin{tabularx}{\textwidth}{p{3.2cm} p{2.4cm} X}
+    \toprule
+    \textbf{Thư viện} & \textbf{Phiên bản} & \textbf{Mục đích sử dụng} \\
+    \midrule
+    \texttt{numpy} & 2.5.4 & Xử lý mảng và đại số tuyến tính \\
+    \texttt{pandas} & 3.1.1 & Xử lý chuỗi thời gian và DataFrame \\
+    \texttt{scikit-learn} & 1.9.1 & Pipeline, Logistic Regression, Random Forest, chỉ số đánh giá \\
+    \texttt{xgboost} & 3.4.1 & Mô hình phân loại Gradient Boosting \\
+    \texttt{matplotlib} & 3.11.2 & Vẽ biểu đồ \\
+    \texttt{seaborn} & 0.13.2 & Vẽ ma trận tương quan \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Để kết quả chạy lại được, \texttt{random\_state = 42} được cố định ở mọi thành
+phần có tính ngẫu nhiên (khởi tạo mô hình, lấy mẫu đặc trưng và mẫu con trong
+Random Forest và XGBoost, dự đoán ngẫu nhiên). Hướng dẫn thiết lập môi trường và
+chạy lại toàn bộ mã nguồn nằm ở Phụ lục~\ref{pl:huongdan}.
 
 \section{Kết quả huấn luyện và đánh giá}
-\huongdan{Báo cáo giá trị trung bình $\pm$ độ lệch chuẩn qua các fold.
-Tập kiểm tra chỉ dùng cho đánh giá cuối cùng.}
+\label{sec:ketqua}
+
+\subsection{Thiết lập thực nghiệm}
+Ba mô hình được huấn luyện riêng cho từng mã bằng \texttt{scripts/train\_models.py}
+theo đúng quy trình ở Mục~\ref{sec:quytrinh}. Ở bước này siêu tham số được giữ cố
+định, chưa tinh chỉnh, để có một mốc xuất phát cho phần cải tiến ở
+Mục~\ref{sec:caitien}:
+\begin{sloppypar}
+\begin{itemize}
+  \item \textbf{Logistic Regression:} \texttt{StandardScaler} rồi \texttt{LogisticRegression}
+        với \texttt{max\_iter=1000}, gói trong \texttt{Pipeline}.
+  \item \textbf{Random Forest:} \texttt{RandomForestClassifier} với
+        \texttt{n\_estimators=300}, các tham số khác mặc định (cây không giới hạn
+        độ sâu).
+  \item \textbf{XGBoost:} \texttt{XGBClassifier} với \texttt{n\_estimators=300} và hàm
+        mục tiêu \texttt{multi:softprob}, các tham số khác mặc định (\texttt{max\_depth=6},
+        \texttt{learning\_rate=0.3}).
+  \item \textbf{Mô hình cơ sở:} lớp đa số (\texttt{DummyClassifier} với chiến lược
+        \texttt{most\_frequent}) và dự đoán ngẫu nhiên
+        theo tỷ lệ lớp của tập huấn luyện, lặp 100 lần với hạt giống khác nhau rồi
+        lấy trung bình.
+\end{itemize}
+\end{sloppypar}
+Kiểm định walk-forward cho 20 fold với TCB và 27 fold với mỗi mã CTG, VNM, ACB,
+tổng cộng 101 fold và 6\,363 phiên kiểm tra. Mỗi chỉ số được tính trên từng khối
+kiểm tra 63 phiên, sau đó lấy trung bình và độ lệch chuẩn qua các fold. Vì siêu
+tham số cố định nên không có lựa chọn nào dựa trên khối kiểm tra; mỗi khối kiểm
+tra chỉ được dùng đúng một lần để đánh giá mô hình đã huấn luyện trên dữ liệu
+trước nó.
+
+\subsection{So sánh các mô hình với mô hình cơ sở}
+Bảng~\ref{tab:sosanh} gộp 101 fold của bốn mã, Bảng~\ref{tab:sosanhma} tách F1
+macro theo từng mã.
 
 \begin{table}[H]
   \centering
-  \caption{So sánh kết quả kiểm định walk-forward của các mô hình}
+  \caption{Kết quả kiểm định walk-forward của các mô hình, gộp bốn mã (trung bình $\pm$ độ lệch chuẩn qua 101 fold)}
   \label{tab:sosanh}
-  \begin{tabular}{lccc}
+  \small\begin{tabular}{lcccc}
     \toprule
-    \textbf{Mô hình} & \textbf{F1-score} & \textbf{ROC-AUC} & \textbf{Thời gian (s)} \\
+    \textbf{Mô hình} & \textbf{Accuracy} & \textbf{F1 macro} & \textbf{ROC-AUC} & \textbf{Thời gian (s)} \\
     \midrule
-    Cơ sở (lớp đa số)   & $0{,}000 \pm 0{,}000$ & $0{,}500 \pm 0{,}000$ & \dots \\
-    Hồi quy Logistic    & \dots & \dots & \dots \\
-    Rừng ngẫu nhiên     & \dots & \dots & \dots \\
-    XGBoost             & \dots & \dots & \dots \\
+    Cơ sở: lớp đa số      & $0{,}348 \pm 0{,}086$ & $0{,}170 \pm 0{,}032$ & $0{,}500 \pm 0{,}000$ & $0{,}00$ \\
+    Cơ sở: ngẫu nhiên     & $0{,}335 \pm 0{,}010$ & $0{,}324 \pm 0{,}009$ & --                    & $0{,}00$ \\
+    Logistic Regression      & $0{,}388 \pm 0{,}079$ & $0{,}322 \pm 0{,}055$ & $0{,}530 \pm 0{,}059$ & $0{,}01$ \\
+    Random Forest       & $0{,}386 \pm 0{,}071$ & $0{,}347 \pm 0{,}060$ & $0{,}538 \pm 0{,}060$ & $0{,}36$ \\
+    XGBoost               & $0{,}365 \pm 0{,}068$ & $0{,}342 \pm 0{,}065$ & $0{,}523 \pm 0{,}060$ & $1{,}20$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Thời gian là số giây huấn luyện trung bình của một fold. Dự đoán ngẫu nhiên không
+cho xác suất nên không có ROC-AUC; lớp đa số luôn cho cùng một điểm số nên ROC-AUC
+bằng $0{,}5$.
+
+\begin{table}[H]
+  \centering
+  \caption{F1 macro theo từng mã (trung bình $\pm$ độ lệch chuẩn qua các fold)}
+  \label{tab:sosanhma}
+  \small\begin{tabular}{lccccc}
+    \toprule
+    \textbf{Mã} & \textbf{Số fold} & \textbf{Ngẫu nhiên} & \textbf{Logistic Regression} & \textbf{Random Forest} & \textbf{XGBoost} \\
+    \midrule
+    TCB & 20 & $0{,}326 \pm 0{,}007$ & $0{,}327 \pm 0{,}055$ & $0{,}336 \pm 0{,}055$ & $0{,}326 \pm 0{,}047$ \\
+    CTG & 27 & $0{,}325 \pm 0{,}006$ & $0{,}329 \pm 0{,}067$ & $0{,}349 \pm 0{,}049$ & $0{,}363 \pm 0{,}070$ \\
+    VNM & 27 & $0{,}323 \pm 0{,}009$ & $0{,}322 \pm 0{,}053$ & $0{,}363 \pm 0{,}066$ & $0{,}352 \pm 0{,}058$ \\
+    ACB & 27 & $0{,}323 \pm 0{,}011$ & $0{,}312 \pm 0{,}046$ & $0{,}337 \pm 0{,}068$ & $0{,}323 \pm 0{,}074$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Cả ba mô hình vượt xa mô hình cơ sở lớp đa số về F1 macro ($0{,}32$--$0{,}35$
+        so với $0{,}170$), vì lớp đa số bỏ hẳn hai lớp còn lại. Mốc so sánh có ý
+        nghĩa hơn là dự đoán ngẫu nhiên ($0{,}324$).
+  \item So với dự đoán ngẫu nhiên, Random Forest ($0{,}347$) và XGBoost ($0{,}342$)
+        chỉ cao hơn khoảng $0{,}02$; Logistic Regression ($0{,}322$) ngang mức ngẫu
+        nhiên dù Accuracy cao hơn ($0{,}388$ so với $0{,}335$). ROC-AUC của ba mô
+        hình nằm trong khoảng $0{,}52$--$0{,}54$, cao hơn $0{,}5$ nhưng rất ít.
+  \item Khoảng cách giữa các mô hình nhỏ hơn độ lệch chuẩn giữa các fold (khoảng
+        $0{,}06$), nên chưa thể khẳng định mô hình nào tốt hơn mô hình nào. Tỷ lệ
+        fold có F1 macro cao hơn dự đoán ngẫu nhiên là $66{,}3\%$ với Random Forest, $59{,}4\%$ với XGBoost và $50{,}5\%$ với Logistic Regression; tỷ lệ
+        fold có ROC-AUC trên $0{,}5$ lần lượt là $75{,}2\%$, $63{,}4\%$ và $69{,}3\%$.
+  \item Kết quả giữa các mã ít khác nhau. CTG và VNM nhỉnh hơn TCB và ACB; XGBoost
+        ở TCB có ROC-AUC $0{,}495$, tức không tốt hơn đoán ngẫu nhiên.
+  \item Đối chiếu với Bảng~\ref{tab:muctieu}: mục tiêu F1 macro cao hơn ngẫu nhiên
+        và ROC-AUC lớn hơn $0{,}5$ đạt được về giá trị trung bình với hai mô hình
+        cây, nhưng mức vượt nhỏ và không ổn định qua các fold.
+\end{itemize}
+
+\subsection{Ma trận nhầm lẫn}
+Hình~\ref{fig:nhamlan} là ma trận nhầm lẫn của ba mô hình, gộp toàn bộ 6\,363
+phiên kiểm tra của bốn mã. Tỷ lệ phần trăm tính theo hàng (nhãn thật), trong
+ngoặc là số mẫu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{confusion_matrix.png}
+  \caption{Ma trận nhầm lẫn của ba mô hình trên các khối kiểm tra, gộp bốn mã}
+  \label{fig:nhamlan}
+\end{figure}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Nhãn thật gần cân bằng (giảm $33{,}2\%$, ngang $33{,}0\%$, tăng $33{,}8\%$),
+        nên một mô hình không có tín hiệu sẽ cho khoảng $33\%$ ở mọi ô. Các ô trên
+        đường chéo chỉ đạt $33\%$--$49\%$.
+  \item Logistic Regression dự đoán ``ngang'' nhiều hơn thực tế ($38{,}6\%$ số dự
+        đoán) và chỉ nhận ra tốt lớp này ($48{,}6\%$); hai lớp ``giảm'' và ``tăng''
+        gần như đoán ngẫu nhiên ($32{,}7\%$ và $35{,}2\%$). Đây là lý do Accuracy
+        của mô hình cao hơn ngẫu nhiên nhưng F1 macro thì không.
+  \item Random Forest và XGBoost ngược lại: ít dự đoán ``ngang'' (khoảng $28\%$
+        số dự đoán), nhận ra lớp ``tăng'' tốt nhất ($42{,}6\%$ và $40{,}2\%$) và
+        lớp ``ngang'' kém nhất ($36{,}0\%$ và $32{,}9\%$).
+\end{itemize}
+
+\subsection{Mô phỏng giao dịch}
+Bảng~\ref{tab:backtest} là kết quả backtest chỉ mua trên toàn bộ các khối kiểm tra
+ghép liền nhau của từng mã: dự đoán ``tăng'' thì mua hoặc giữ, dự đoán ``giảm''
+thì bán và đứng ngoài, dự đoán ``ngang'' thì giữ nguyên trạng thái; phí $0{,}15\%$
+mỗi chiều và thuế $0{,}1\%$ khi bán. Giai đoạn kiểm tra của mỗi mã khác nhau nên
+không cộng lợi nhuận giữa các mã.
+
+\begin{table}[H]
+  \centering
+  \caption{Lợi nhuận tích lũy (\%) trên giai đoạn kiểm tra; trong ngoặc là số lần mua}
+  \label{tab:backtest}
+  \small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Mã} & \textbf{Mua và nắm giữ} & \textbf{Lớp đa số} & \textbf{Ngẫu nhiên} & \textbf{Logistic} & \textbf{Random Forest} & \textbf{XGBoost} \\
+    \midrule
+    TCB & $30{,}6$ (1)  & $-3{,}5$ (2)   & $-51{,}9$ (221) & $5{,}7$ (138)   & $-43{,}1$ (182) & $-69{,}7$ (199) \\
+    CTG & $226{,}9$ (1) & $36{,}4$ (2)   & $-43{,}3$ (316) & $-41{,}2$ (268) & $2{,}1$ (303)   & $57{,}2$ (297) \\
+    VNM & $-18{,}1$ (1) & $0{,}0$ (0)    & $-68{,}3$ (266) & $-24{,}2$ (138) & $-12{,}0$ (177) & $-58{,}1$ (236) \\
+    ACB & $252{,}6$ (1) & $252{,}6$ (1)  & $-31{,}8$ (293) & $-39{,}5$ (203) & $27{,}5$ (215)  & $-28{,}0$ (234) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Không mô hình học máy nào thắng mua và nắm giữ ở TCB, CTG và ACB. Ở VNM,
+        mã duy nhất có mua và nắm giữ lỗ ($-18{,}1\%$), chỉ Random Forest
+        ($-12{,}0\%$) và lớp đa số (đứng ngoài, $0\%$) tốt hơn. Mục tiêu lợi nhuận
+        ở Bảng~\ref{tab:muctieu} vì vậy chưa đạt.
+  \item Ba mô hình mua từ 138 đến 303 lần trong giai đoạn kiểm tra, nên phí và thuế
+        ăn phần lớn lợi nhuận. Dự đoán ngẫu nhiên lỗ từ $31{,}8\%$ đến $68{,}3\%$ ở
+        cả bốn mã, cho thấy chi phí giao dịch tự nó đã rất lớn ở tần suất này.
+  \item Lớp đa số ở ACB luôn dự đoán ``tăng'' nên trùng với mua và nắm giữ; kết quả
+        đó đến từ xu hướng tăng của thị trường, không phải từ khả năng dự đoán.
+  \item Backtest chưa tính trượt giá, thanh khoản và quy định thanh toán T+2, nên
+        chỉ là một mô phỏng đơn giản.
+\end{itemize}
+
+\section{Phân tích kết quả dự đoán}
+\label{sec:phantich}
+
+\subsection{So sánh tập huấn luyện và tập kiểm tra}
+Bảng~\ref{tab:quakhop} và Hình~\ref{fig:quakhop} so sánh chỉ số trên tập huấn
+luyện và trên khối kiểm tra của cùng một fold, lấy trung bình qua 101 fold.
+
+\begin{table}[H]
+  \centering
+  \caption{Chỉ số trên tập huấn luyện và tập kiểm tra (trung bình qua 101 fold)}
+  \label{tab:quakhop}
+  \small\begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{F1 macro}} & \multicolumn{3}{c}{\textbf{ROC-AUC}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Mô hình} & \textbf{Huấn luyện} & \textbf{Kiểm tra} & \textbf{Chênh} & \textbf{Huấn luyện} & \textbf{Kiểm tra} & \textbf{Chênh} \\
+    \midrule
+    Logistic Regression & $0{,}408$ & $0{,}322$ & $0{,}085$ & $0{,}609$ & $0{,}530$ & $0{,}078$ \\
+    Random Forest  & $1{,}000$ & $0{,}347$ & $0{,}653$ & $1{,}000$ & $0{,}538$ & $0{,}462$ \\
+    XGBoost          & $1{,}000$ & $0{,}342$ & $0{,}658$ & $1{,}000$ & $0{,}523$ & $0{,}477$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \khunghinh{8cm}{6cm}{Ma trận nhầm lẫn / đường ROC / biểu đồ phần dư}
-  \caption{Ma trận nhầm lẫn của mô hình tốt nhất trên tập kiểm định}
-  \label{fig:nhamlan}
+  \includegraphics[width=0.92\textwidth]{overfitting.png}
+  \caption{F1 macro và ROC-AUC trên tập huấn luyện và tập kiểm tra của ba mô hình}
+  \label{fig:quakhop}
 \end{figure}
 
-\section{Phân tích kết quả dự đoán}
-\huongdan{Phân tích lỗi: nhóm mẫu dự đoán sai nhiều; so sánh kết quả trên tập
-huấn luyện và kiểm định để nhận diện quá khớp/chưa khớp; giải thích vì sao
-mô hình này tốt/kém hơn mô hình kia; các đặc trưng ảnh hưởng nhiều.}
+\textit{Nhận xét:}
+\begin{itemize}
+  \item \textbf{Random Forest và XGBoost quá khớp nghiêm trọng.} Hai mô hình đạt
+        F1 macro và ROC-AUC bằng $1{,}000$ trên tập huấn luyện ở mọi fold nhưng chỉ
+        còn khoảng $0{,}34$ và $0{,}53$ trên khối kiểm tra. Cây không giới hạn độ
+        sâu (Random Forest) và 300 cây sâu 6 với tốc độ học $0{,}3$ (XGBoost) đủ
+        sức ghi nhớ toàn bộ 750--2\,400 mẫu huấn luyện, kể cả phần nhiễu.
+  \item \textbf{Logistic Regression chưa khớp.} Chênh lệch nhỏ ($0{,}085$) nhưng F1
+        macro trên chính tập huấn luyện cũng chỉ $0{,}408$: mô hình tuyến tính
+        không biểu diễn được quan hệ giữa các đặc trưng này và nhãn.
+\end{itemize}
+
+\subsection{Các nhóm mẫu dự đoán sai nhiều}
+\textbf{Theo lớp.} Từ Hình~\ref{fig:nhamlan}, lỗi của hai mô hình cây tập trung ở
+lớp ``ngang'': chỉ $36{,}0\%$ (Random Forest) và $32{,}9\%$ (XGBoost) số phiên
+ngang được nhận đúng. Lỗi của Logistic Regression tập trung ở hai lớp ``giảm'' và
+``tăng''. Đáng chú ý là lỗi ngược hướng không ít hơn lỗi sang lớp kề: với Random Forest, $37{,}7\%$ số phiên giảm bị dự đoán là tăng và $34{,}3\%$ số phiên
+tăng bị dự đoán là giảm. Mô hình vì vậy chưa tách được hướng đi một cách đáng
+tin, và đây là loại lỗi gây thiệt hại trực tiếp trong backtest.
+
+\textbf{Theo mã.} Theo Bảng~\ref{tab:sosanhma}, TCB và ACB là hai mã khó dự đoán
+nhất: F1 macro của cả ba mô hình chỉ ngang hoặc hơn mức ngẫu nhiên khoảng
+$0{,}01$. TCB cũng là mã có ít dữ liệu nhất (20 fold).
+
+\textbf{Theo thời gian.} Bảng~\ref{tab:theonam} và Hình~\ref{fig:theonam} tách F1
+macro theo năm của khối kiểm tra.
+
+\begin{table}[H]
+  \centering
+  \caption{F1 macro trung bình theo năm của khối kiểm tra, gộp bốn mã}
+  \label{tab:theonam}
+  \small\begin{tabular}{lccccc}
+    \toprule
+    \textbf{Năm} & \textbf{Số fold} & \textbf{Logistic Regression} & \textbf{Random Forest} & \textbf{XGBoost} & \textbf{Ngẫu nhiên} \\
+    \midrule
+    2019 & 3  & $0{,}410$ & $0{,}385$ & $0{,}371$ & $0{,}329$ \\
+    2020 & 12 & $0{,}305$ & $0{,}373$ & $0{,}350$ & $0{,}324$ \\
+    2021 & 14 & $0{,}344$ & $0{,}337$ & $0{,}345$ & $0{,}326$ \\
+    2022 & 16 & $0{,}315$ & $0{,}342$ & $0{,}349$ & $0{,}323$ \\
+    2023 & 15 & $0{,}308$ & $0{,}351$ & $0{,}354$ & $0{,}324$ \\
+    2024 & 14 & $0{,}304$ & $0{,}340$ & $0{,}345$ & $0{,}322$ \\
+    2025 & 16 & $0{,}344$ & $0{,}343$ & $0{,}333$ & $0{,}323$ \\
+    2026 & 11 & $0{,}311$ & $0{,}338$ & $0{,}307$ & $0{,}324$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{f1_by_year.png}
+  \caption{F1 macro trung bình theo năm của khối kiểm tra, gộp bốn mã}
+  \label{fig:theonam}
+\end{figure}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Năm 2019 chỉ có 3 fold (bắt đầu giữa tháng 12/2019) và năm 2026 chưa trọn
+        năm, nên giá trị ở hai đầu kém tin cậy.
+  \item Random Forest cao hơn ngẫu nhiên ở cả bảy năm 2020--2026, nhưng chỉ hơn
+        $0{,}01$--$0{,}05$. XGBoost thấp hơn ngẫu nhiên ở năm 2026 ($0{,}307$). Logistic Regression thấp hơn ngẫu nhiên ở các năm 2020, 2022, 2023, 2024 và 2026.
+  \item Không có xu hướng cải thiện khi tập huấn luyện dài thêm theo thời gian;
+        kết quả của cả ba mô hình dao động quanh mức ngẫu nhiên.
+\end{itemize}
+
+\subsection{So sánh giữa các mô hình}
+Thứ tự trung bình là Random Forest, XGBoost, Logistic Regression, nhưng như đã nêu
+ở Mục~\ref{sec:ketqua}, khoảng cách nhỏ hơn độ lệch chuẩn giữa các fold. Các giải
+thích dưới đây dựa trên số liệu ở Bảng~\ref{tab:quakhop} và Hình~\ref{fig:nhamlan}:
+\begin{itemize}
+  \item Logistic Regression kém nhất về F1 macro vì chưa khớp: ranh giới tuyến tính
+        không tách được ba lớp nên mô hình nghiêng về lớp ``ngang''. Bù lại, đây
+        là mô hình có chênh lệch huấn luyện--kiểm tra nhỏ nhất.
+  \item Random Forest và XGBoost học được quan hệ phi tuyến nên nhỉnh hơn, nhưng
+        phần lớn năng lực của chúng dùng để ghi nhớ nhiễu.
+  \item Random Forest ổn định hơn XGBoost (tỷ lệ fold thắng ngẫu nhiên $66{,}3\%$
+        so với $59{,}4\%$). Một cách giải thích là Random Forest lấy trung bình
+        nhiều cây độc lập nên giảm phương sai, còn XGBoost với tốc độ học $0{,}3$
+        cộng dồn các cây để sửa phần dư, mà trên dữ liệu này phần dư chủ yếu là
+        nhiễu. Giả thuyết này được kiểm tra khi tinh chỉnh siêu tham số ở
+        Mục~\ref{sec:caitien}.
+\end{itemize}
+
+\subsection{Đặc trưng ảnh hưởng đến dự đoán}
+Hình~\ref{fig:dactrungquantrong} là mười đặc trưng có độ quan trọng cao nhất của
+hai mô hình cây: mức giảm tạp chất với Random Forest và độ lợi (gain) với
+XGBoost, chuẩn hóa tổng bằng 1 trong mỗi fold rồi lấy trung bình qua các fold và
+các mã.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{feature_importance.png}
+  \caption{Mười đặc trưng quan trọng nhất của Random Forest và XGBoost}
+  \label{fig:dactrungquantrong}
+\end{figure}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Độ quan trọng gần như phẳng. Với 25 đặc trưng, mức chia đều là $0{,}040$;
+        đặc trưng cao nhất là \texttt{atr14} ở cả hai mô hình cũng chỉ $0{,}048$.
+        Không có đặc trưng nào chi phối dự đoán, phù hợp với việc tín hiệu trong
+        dữ liệu yếu.
+  \item Random Forest xếp trên cùng các đặc trưng về biến động và khối lượng
+        (\texttt{atr14}, \texttt{volat\_5}, \texttt{vol\_chg}, \texttt{hl\_range},
+        \texttt{vol\_ratio}). XGBoost xếp sau \texttt{atr14} là các đặc trưng giá
+        so với đường trung bình (\texttt{close\_sma20}, \texttt{close\_sma5},
+        \texttt{close\_ema12}) và \texttt{ret\_5}.
+  \item Độ quan trọng kiểu tạp chất thiên về đặc trưng liên tục nên chỉ dùng để mô
+        tả, không dùng để loại đặc trưng.
+\end{itemize}
+
+\subsection{Kết luận của phần phân tích}
+Mô hình ban đầu có tín hiệu dự đoán yếu và không ổn định; hai mô hình cây quá
+khớp nặng, Logistic Regression chưa khớp và lệch về lớp ``ngang''. Các hạn chế này là
+căn cứ cho phần cải tiến ở Mục~\ref{sec:caitien}: giới hạn độ phức tạp của hai mô
+hình cây, điều chỉnh điều chuẩn của Logistic Regression và kiểm tra đóng góp của từng
+nhóm đặc trưng.
 
 \section{Tối ưu hóa và cải tiến mô hình}
 \label{sec:caitien}

@@ -10,9 +10,14 @@
 \contentsline {table}{\numberline {3.5}{\ignorespaces So sánh số nến trước và sau làm sạch dữ liệu 1D}}{25}{table.caption.24}%
 \contentsline {table}{\numberline {3.6}{\ignorespaces Kích thước dữ liệu đã tiền xử lý và số fold walk-forward}}{26}{table.caption.26}%
 \contentsline {table}{\numberline {3.7}{\ignorespaces Quy tắc và kết quả tiền xử lý theo khung nến}}{27}{table.caption.27}%
-\contentsline {table}{\numberline {3.8}{\ignorespaces Môi trường thực nghiệm phần cứng và phần mềm}}{28}{table.caption.28}%
-\contentsline {table}{\numberline {3.9}{\ignorespaces So sánh kết quả kiểm định walk-forward của các mô hình}}{29}{table.caption.29}%
-\contentsline {table}{\numberline {3.10}{\ignorespaces Không gian tìm kiếm và giá trị siêu tham số tối ưu}}{30}{table.caption.32}%
-\contentsline {table}{\numberline {3.11}{\ignorespaces Đóng góp của từng cải tiến (ablation)}}{31}{table.caption.33}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Cấu hình hai máy thực nghiệm}}{28}{table.caption.28}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Phiên bản thư viện Python dùng chung cho hai máy}}{28}{table.caption.29}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Kết quả kiểm định walk-forward của các mô hình, gộp bốn mã (trung bình $\pm $ độ lệch chuẩn qua 101 fold)}}{29}{table.caption.30}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces F1 macro theo từng mã (trung bình $\pm $ độ lệch chuẩn qua các fold)}}{30}{table.caption.31}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Lợi nhuận tích lũy (\%) trên giai đoạn kiểm tra; trong ngoặc là số lần mua}}{32}{table.caption.33}%
+\contentsline {table}{\numberline {3.13}{\ignorespaces Chỉ số trên tập huấn luyện và tập kiểm tra (trung bình qua 101 fold)}}{33}{table.caption.34}%
+\contentsline {table}{\numberline {3.14}{\ignorespaces F1 macro trung bình theo năm của khối kiểm tra, gộp bốn mã}}{34}{table.caption.36}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces Không gian tìm kiếm và giá trị siêu tham số tối ưu}}{37}{table.caption.40}%
+\contentsline {table}{\numberline {3.16}{\ignorespaces Đóng góp của từng cải tiến (ablation)}}{38}{table.caption.41}%
 \addvspace {10\p@ }
 \contentsfinish 

@@ -15,8 +15,15 @@ Nhóm quản lý mã nguồn và báo cáo trong một kho Git chung. Mỗi thà
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{commit.png}
-  \caption{Lịch sử commit của nhóm trên kho mã nguồn}
+  \caption{Lịch sử commit của nhóm trên kho mã nguồn đến ngày 29/10/2026}
   \label{fig:commit-history}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{commit-after-29-10.png}
+  \caption{Lịch sử commit của nhóm trên kho mã nguồn sau ngày 29/10/2026}
+  \label{fig:commit-history-after}
 \end{figure}
 
 \section*{2. Thống kê theo thành viên}
@@ -30,7 +37,7 @@ Nhóm quản lý mã nguồn và báo cáo trong một kho Git chung. Mỗi thà
     \textbf{Thành viên} & \textbf{Số commit} & \textbf{Nội dung chính} \\
     \midrule
     \svAten & 6 & Pipeline tiền xử lý, hình EDA và walk-forward, nội dung và bản dịch PDF của chương 3 \\
-    \svBten & 3 & Khởi tạo kho, thu thập dữ liệu thô, tài liệu hướng dẫn cho agent, tách và cập nhật phần phân công và nhật ký đóng góp trong báo cáo \\
+    \svBten & 11 & Khởi tạo kho, thu thập dữ liệu thô, tài liệu hướng dẫn cho agent, tách và cập nhật phần phân công và nhật ký đóng góp trong báo cáo, huấn luyện và phân tích mô hình, backtest, triển khai \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -56,6 +63,14 @@ Số commit chỉ phản ánh một phần khối lượng công việc: một s
     29/10/2026 & \texttt{a038bf2} & \svAten & Cập nhật tệp sinh ra khi biên dịch LaTeX \\
     29/10/2026 & \texttt{f7010b9} & \svAten & Sửa lỗi màu hình trong PDF, chỉnh bố cục các mục 3.1--3.5 \\
     29/10/2026 & \texttt{c332594} & \svBten & Cập nhật báo cáo: tách \texttt{phan-cong.tex}, \texttt{dong-gop.tex} và \texttt{preamble.tex}, thêm ảnh lịch sử commit, biên dịch lại PDF \\
+    29/10/2026 & \texttt{51eda1e} & \svBten & Cập nhật tài liệu \\
+    06/11/2026 & \texttt{572035f} & \svBten & Huấn luyện mô hình ban đầu bằng walk-forward, bảng kết quả và hình phân tích \\
+    06/11/2026 & \texttt{7adc17e} & \svBten & Gộp mô hình kết hợp \texttt{ensemble3} \\
+    06/11/2026 & \texttt{10fc5ba} & \svBten & Phát triển backtest \\
+    06/11/2026 & \texttt{e9f8c0e} & \svBten & Xây dựng backtest \\
+    07/11/2026 & \texttt{a1c69f1} & \svBten & Triển khai backtest \\
+    07/11/2026 & \texttt{b5ccb82} & \svBten & Cập nhật thông báo qua Telegram \\
+    07/11/2026 & \texttt{4a5eece} & \svBten & Giao diện web đáp ứng trên di động \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -73,7 +88,8 @@ Số commit chỉ phản ánh một phần khối lượng công việc: một s
     1 & 23/10/2026 & \svBten & Thu thập dữ liệu nến của 4 mã bằng \texttt{crawl.py} \\
     1 & \dots & \svAten & Soạn báo cáo tuần 1 (Mở đầu, Chương 2, Chương 3) \\
     2 & 29/10/2026 & \svAten & Làm sạch 6 khung nến; tạo 25--30 đặc trưng và nhãn ba lớp cho toàn bộ 6 khung; cập nhật báo cáo \\
-    \dots & \dots & \dots & \dots \\
+    3 & 06/11/2026 & \svBten & Huấn luyện Logistic Regression, Random Forest, XGBoost và mô hình cơ sở bằng walk-forward (\texttt{train\_models.py}); phân tích kết quả (\texttt{analyze\_results.py}); backtest \\
+    3 & 07/11/2026 & \svBten & Triển khai backtest, thông báo qua Telegram, giao diện web \\
     \bottomrule
   \end{tabularx}
 \end{table}

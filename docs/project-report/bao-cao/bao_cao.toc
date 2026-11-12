@@ -12,8 +12,8 @@
 \contentsline {subsection}{\numberline {1.3.1}Đặc điểm chuỗi giá cổ phiếu}{4}{subsection.1.3.1}%
 \contentsline {subsection}{\numberline {1.3.2}Các chỉ báo kỹ thuật}{5}{subsection.1.3.2}%
 \contentsline {section}{\numberline {1.4}Cơ sở lý thuyết các thuật toán sử dụng}{6}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Thuật toán 1: Hồi quy Logistic}{6}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Thuật toán 2: Rừng ngẫu nhiên}{6}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.1}Thuật toán 1: Logistic Regression}{6}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Thuật toán 2: Random Forest}{6}{subsection.1.4.2}%
 \contentsline {subsection}{\numberline {1.4.3}Thuật toán 3: XGBoost}{6}{subsection.1.4.3}%
 \contentsline {section}{\numberline {1.5}Các chỉ số đánh giá mô hình}{7}{section.1.5}%
 \contentsline {section}{\numberline {1.6}Kết luận chương 1}{7}{section.1.6}%
@@ -41,21 +41,30 @@
 \contentsline {section}{\numberline {3.4}Chuẩn bị dữ liệu cho mô hình}{25}{section.3.4}%
 \contentsline {section}{\numberline {3.5}Môi trường thực nghiệm}{27}{section.3.5}%
 \contentsline {section}{\numberline {3.6}Kết quả huấn luyện và đánh giá}{28}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Phân tích kết quả dự đoán}{29}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Tối ưu hóa và cải tiến mô hình}{29}{section.3.8}%
-\contentsline {subsection}{\numberline {3.8.1}Phân tích hạn chế của mô hình ban đầu}{29}{subsection.3.8.1}%
-\contentsline {subsection}{\numberline {3.8.2}Cải tiến dữ liệu và đặc trưng}{30}{subsection.3.8.2}%
-\contentsline {subsection}{\numberline {3.8.3}Thử nghiệm thuật toán hoặc cấu hình khác}{30}{subsection.3.8.3}%
-\contentsline {subsection}{\numberline {3.8.4}Tối ưu hóa siêu tham số}{30}{subsection.3.8.4}%
-\contentsline {section}{\numberline {3.9}So sánh trước và sau cải tiến}{30}{section.3.9}%
-\contentsline {section}{\numberline {3.10}Khả năng tổng quát hóa và lựa chọn mô hình cuối}{31}{section.3.10}%
-\contentsline {subsection}{\numberline {3.10.1}Khả năng tổng quát hóa}{31}{subsection.3.10.1}%
-\contentsline {subsection}{\numberline {3.10.2}Lựa chọn mô hình cuối cùng}{31}{subsection.3.10.2}%
-\contentsline {section}{\numberline {3.11}Kết luận chương 3}{31}{section.3.11}%
-\contentsline {chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{32}{section*.36}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{33}{chapter*.37}%
+\contentsline {subsection}{\numberline {3.6.1}Thiết lập thực nghiệm}{28}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}So sánh các mô hình với mô hình cơ sở}{29}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Ma trận nhầm lẫn}{30}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Mô phỏng giao dịch}{31}{subsection.3.6.4}%
+\contentsline {section}{\numberline {3.7}Phân tích kết quả dự đoán}{32}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}So sánh tập huấn luyện và tập kiểm tra}{32}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Các nhóm mẫu dự đoán sai nhiều}{33}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}So sánh giữa các mô hình}{35}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}Đặc trưng ảnh hưởng đến dự đoán}{35}{subsection.3.7.4}%
+\contentsline {subsection}{\numberline {3.7.5}Kết luận của phần phân tích}{36}{subsection.3.7.5}%
+\contentsline {section}{\numberline {3.8}Tối ưu hóa và cải tiến mô hình}{36}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Phân tích hạn chế của mô hình ban đầu}{36}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Cải tiến dữ liệu và đặc trưng}{37}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Thử nghiệm thuật toán hoặc cấu hình khác}{37}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Tối ưu hóa siêu tham số}{37}{subsection.3.8.4}%
+\contentsline {section}{\numberline {3.9}So sánh trước và sau cải tiến}{37}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Khả năng tổng quát hóa và lựa chọn mô hình cuối}{38}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Khả năng tổng quát hóa}{38}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Lựa chọn mô hình cuối cùng}{38}{subsection.3.10.2}%
+\contentsline {section}{\numberline {3.11}Kết luận chương 3}{38}{section.3.11}%
+\contentsline {chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{40}{section*.44}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{41}{chapter*.45}%
 \renewcommand {\tocchapname }{Phụ lục}
-\contentsline {chapter}{\numberline {A}Hướng dẫn cài đặt và chạy chương trình}{35}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Yêu cầu môi trường}{35}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Các bước thực hiện}{35}{section.A.2}%
+\contentsline {chapter}{\numberline {A}Hướng dẫn cài đặt và chạy chương trình}{43}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Yêu cầu môi trường}{43}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Các bước thực hiện}{43}{section.A.2}%
 \contentsfinish 

@@ -83,7 +83,7 @@ Bắt buộc, xem checklist ở cuối [docs/data-preprocess.md](docs/data-prepr
 - Báo cáo biên dịch bằng XeLaTeX, không dùng pdfLaTeX:
 
   ```bash
-  cd docs/project-report/bao-cao && latexmk bao_cao.tex
+  cd docs/project-report/bao-cao && latexmk -xelatex bao_cao.tex
   ```
 
 - Không sửa mẫu gốc trong `latext_page/`. Không để comment trong file `.tex`.

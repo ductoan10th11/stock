@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  29 OCT 2026 21:49
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.27)  12 NOV 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1147,86 +1147,86 @@ Chương 1.
 
 ] [4] [5]
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 11.05008pt on input line 401.
+(Font)              scaled to size 11.05008pt on input line 395.
  [6] [7] [8]
 Chương 2.
 [9
 
 ] [10] [11]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 593.
+nput line 586.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/m/n' will be
-(Font)              scaled to size 9.30756pt on input line 593.
+(Font)              scaled to size 9.30756pt on input line 586.
 LaTeX Font Info:    Font shape `TU/Menlo(0)/b/n' will be
-(Font)              scaled to size 9.30756pt on input line 594.
+(Font)              scaled to size 9.30756pt on input line 587.
  [12] [13]
 Chương 3.
 
-Underfull \hbox (badness 10000) in paragraph at lines 692--692
+Underfull \hbox (badness 10000) in paragraph at lines 685--685
 []|\TU/TimesNewRoman(0)/m/n/13 Ngày
  []
 
 
-Overfull \hbox (1.20796pt too wide) in paragraph at lines 692--692
+Overfull \hbox (1.20796pt too wide) in paragraph at lines 685--685
 \TU/TimesNewRoman(0)/m/n/13 (\TU/Menlo(0)/m/n/13 YYYY-MM-DD\TU/TimesNewRoman(0)
 /m/n/13 )| 
  []
 
 
-Underfull \hbox (badness 1107) in paragraph at lines 692--692
+Underfull \hbox (badness 1107) in paragraph at lines 685--685
 []|\TU/TimesNewRoman(0)/m/n/13 Khối lượng khớp lệnh trong phiên (cổ
  []
 
 [14
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 711--712
+Underfull \hbox (badness 10000) in paragraph at lines 704--705
 []|\TU/Menlo(0)/m/n/13 close_sma5\TU/TimesNewRoman(0)/m/n/13 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 711--712
+Underfull \hbox (badness 10000) in paragraph at lines 704--705
 \TU/Menlo(0)/m/n/13 close_sma10\TU/TimesNewRoman(0)/m/n/13 ,
  []
 
 
-Underfull \hbox (badness 7814) in paragraph at lines 712--713
+Underfull \hbox (badness 7814) in paragraph at lines 705--706
 []|$\OML/cmm/m/it/12 C[]\OT1/cmr/m/n/12 / [][](\OML/cmm/m/it/12 C\OT1/cmr/m/n/1
 2 )[] \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 1$\TU/TimesNewRoman(0)/m/n/13 , $\OM
 L/cmm/m/it/12 k \OMS/cmsy/m/n/12 2
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 716--717
+Underfull \hbox (badness 10000) in paragraph at lines 709--710
 []|\TU/Menlo(0)/m/n/13 close_ema12\TU/TimesNewRoman(0)/m/n/13 ,
  []
 
 
-Underfull \hbox (badness 7326) in paragraph at lines 717--718
+Underfull \hbox (badness 7326) in paragraph at lines 710--711
 []|$\OML/cmm/m/it/12 C[]\OT1/cmr/m/n/12 / [][](\OML/cmm/m/it/12 C\OT1/cmr/m/n/1
 2 )[] \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 1$\TU/TimesNewRoman(0)/m/n/13 , $\OM
 L/cmm/m/it/12 k \OMS/cmsy/m/n/12 2
  []
 
 
-Underfull \hbox (badness 2020) in paragraph at lines 727--728
+Underfull \hbox (badness 2020) in paragraph at lines 720--721
 []|$\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 C[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12
  BB[]\OT1/cmr/m/n/12 )/(\OML/cmm/m/it/12 BB[] \OMS/cmsy/m/n/12 ^^@
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 731--732
+Underfull \hbox (badness 10000) in paragraph at lines 724--725
 []|\TU/Menlo(0)/m/n/13 ret_1\TU/TimesNewRoman(0)/m/n/13 , \TU/Menlo(0)/m/n/13 r
 et_2\TU/TimesNewRoman(0)/m/n/13 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 742--743
+Underfull \hbox (badness 10000) in paragraph at lines 735--736
 []|\TU/Menlo(0)/m/n/13 volat_5\TU/TimesNewRoman(0)/m/n/13 ,
  []
 
 
-Underfull \hbox (badness 3250) in paragraph at lines 743--744
+Underfull \hbox (badness 3250) in paragraph at lines 736--737
 []|\TU/TimesNewRoman(0)/m/n/13 Độ lệch chuẩn của \TU/Menlo(0)/m/n/13 ret_1
  []
 
@@ -1251,68 +1251,68 @@ File: images/corr_matrix.png Graphic file (type bmp)
 File: images/features_by_label.png Graphic file (type bmp)
 <images/features_by_label.png>
 
-Overfull \hbox (4.70175pt too wide) in alignment at lines 948--953
+Overfull \hbox (4.70175pt too wide) in alignment at lines 940--945
  [] [] [] 
  []
 
 
-Overfull \hbox (4.70175pt too wide) in alignment at lines 953--957
+Overfull \hbox (4.70175pt too wide) in alignment at lines 945--949
  [] [] [] 
  []
 
 
-Overfull \hbox (4.70175pt too wide) in alignment at lines 957--959
+Overfull \hbox (4.70175pt too wide) in alignment at lines 949--951
  [] [] [] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 961--961
+Underfull \hbox (badness 10000) in paragraph at lines 953--953
 []|\TU/TimesNewRoman(0)/m/n/13 Khối lượng
  []
 
 
-Underfull \hbox (badness 3884) in paragraph at lines 962--962
+Underfull \hbox (badness 3884) in paragraph at lines 954--954
 []|\TU/TimesNewRoman(0)/m/n/13 Bản ghi trùng
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 963--963
+Underfull \hbox (badness 10000) in paragraph at lines 955--955
 \TU/TimesNewRoman(0)/m/n/13 (\TU/Menlo(0)/m/n/13 open\TU/TimesNewRoman(0)/m/n/1
 3 /\TU/Menlo(0)/m/n/13 close
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 963--963
+Underfull \hbox (badness 10000) in paragraph at lines 955--955
 \TU/TimesNewRoman(0)/m/n/13 ngoài
  []
 
 
-Underfull \hbox (badness 2556) in paragraph at lines 964--964
+Underfull \hbox (badness 2556) in paragraph at lines 956--956
 []|\TU/TimesNewRoman(0)/m/n/13 Biến động bất
  []
 
 
-Underfull \hbox (badness 4726) in paragraph at lines 966--966
+Underfull \hbox (badness 4726) in paragraph at lines 958--958
 []|\TU/TimesNewRoman(0)/m/n/13 Mất cân bằng
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 966--966
+Underfull \hbox (badness 10000) in paragraph at lines 958--958
 \TU/TimesNewRoman(0)/m/n/13 lớp (giảm /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 966--966
+Underfull \hbox (badness 10000) in paragraph at lines 958--958
 \TU/TimesNewRoman(0)/m/n/13 ngang / tăng,
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 967--967
+Underfull \hbox (badness 1668) in paragraph at lines 959--959
 []|\TU/TimesNewRoman(0)/m/n/13 Nguy cơ rò rỉ
  []
 
 
-Overfull \hbox (4.70175pt too wide) in alignment at lines 959--968
+Overfull \hbox (4.70175pt too wide) in alignment at lines 951--960
  [] [] [] 
  []
 
@@ -1320,33 +1320,51 @@ Overfull \hbox (4.70175pt too wide) in alignment at lines 959--968
 ignored: Infinite glue shrinkage found in box being split [24]
 File: images/walk_forward.png Graphic file (type bmp)
 <images/walk_forward.png>
- [25] [26]
-Underfull \hbox (badness 10000) in paragraph at lines 1087--1087
-[]|\TU/TimesNewRoman(0)/m/n/13 Multi-core Processor
+ [25] [26] [27] [28]
+Underfull \hbox (badness 10000) in paragraph at lines 1113--1115
+[]\TU/TimesNewRoman(0)/b/n/13 Logistic Regression: \TU/Menlo(0)/m/n/13 Standard
+Scaler \TU/TimesNewRoman(0)/m/n/13 rồi \TU/Menlo(0)/m/n/13 LogisticRegression \
+TU/TimesNewRoman(0)/m/n/13 với
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1087--1087
-[]|\TU/TimesNewRoman(0)/m/n/13 Bộ nhớ trong
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1121
+[]\TU/TimesNewRoman(0)/b/n/13 XGBoost: \TU/Menlo(0)/m/n/13 XGBClassifier \TU/Ti
+mesNewRoman(0)/m/n/13 với \TU/Menlo(0)/m/n/13 n_estimators=300 \TU/TimesNewRoma
+n(0)/m/n/13 và hàm mục
  []
 
 
-Underfull \hbox (badness 7362) in paragraph at lines 1087--1087
-[]|\TU/TimesNewRoman(0)/m/n/13 Môi trường thực
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1121
+\TU/TimesNewRoman(0)/m/n/13 tiêu \TU/Menlo(0)/m/n/13 multi:softprob\TU/TimesNew
+Roman(0)/m/n/13 , các tham số khác mặc định (\TU/Menlo(0)/m/n/13 max_depth=6\TU
+/TimesNewRoman(0)/m/n/13 ,
  []
 
-[27] [28] [29] [30] [31] [32
+[29]
+File: images/confusion_matrix.png Graphic file (type bmp)
+<images/confusion_matrix.png>
+ [30] [31] [32]
+File: images/overfitting.png Graphic file (type bmp)
+<images/overfitting.png>
+ [33]
+File: images/f1_by_year.png Graphic file (type bmp)
+<images/f1_by_year.png>
+ [34]
+File: images/feature_importance.png Graphic file (type bmp)
+<images/feature_importance.png>
+ [35] [36] [37] [38] [39] [40
 
-] [33
+] [41
 
-] [34]
+] [42]
 Phụ lục A.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) [35
+) [43
 
 ]
 (./bao_cao.aux)
@@ -1360,15 +1378,15 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 1.0pt have occurred.
 
 Package rerunfilecheck Info: File `bao_cao.out' has not changed.
-(rerunfilecheck)             Checksum: B1F07CC2DCC75392BAA022EF01BF89D0;14941.
+(rerunfilecheck)             Checksum: 0F30497CCBDF830BCBBF1E51E74647D5;17347.
  ) 
 Here is how much of TeX's memory you used:
- 29514 strings out of 468168
- 587686 string characters out of 5432814
+ 29570 strings out of 468168
+ 589108 string characters out of 5432814
  1344889 words of memory out of 5000000
- 57709 multiletter control sequences out of 15000+600000
+ 57761 multiletter control sequences out of 15000+600000
  636857 words of font info for 123 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  89i,13n,103p,557b,1180s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on bao_cao.pdf (45 pages).
+Output written on bao_cao.xdv (53 pages, 864068 bytes).

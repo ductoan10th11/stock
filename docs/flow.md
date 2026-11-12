@@ -127,7 +127,7 @@ Chạy `python scripts/train_models.py --resolution 1H` hoặc khung phút. Khun
 1. Điền số liệu từ `results/` vào Chương 3, xóa các `\huongdan` và `\dots` còn lại.
 2. Viết Kết luận, Hướng phát triển, Chương 4 (hướng dẫn cài đặt, nhớ ghi `brew install libomp` cho macOS).
 3. Khai báo việc dùng AI tạo sinh trong Lời cam đoan.
-4. Biên dịch: `cd docs/project-report/bao-cao && latexmk bao_cao.tex`.
+4. Biên dịch: `cd docs/project-report/bao-cao && latexmk -xelatex bao_cao.tex`.
 5. Slide và phần triển khai cloud (theo phân công).
 - Trạng thái: chưa làm.
 
