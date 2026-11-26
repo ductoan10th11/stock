@@ -15,7 +15,7 @@
 \contentsline {figure}{\numberline {3.9}{\ignorespaces F1 macro và ROC-AUC trên tập huấn luyện và tập kiểm tra của ba mô hình}}{33}{figure.caption.35}%
 \contentsline {figure}{\numberline {3.10}{\ignorespaces F1 macro trung bình theo năm của khối kiểm tra, gộp bốn mã}}{34}{figure.caption.37}%
 \contentsline {figure}{\numberline {3.11}{\ignorespaces Mười đặc trưng quan trọng nhất của Random Forest và XGBoost}}{36}{figure.caption.38}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Đường cong học tập của mô hình ban đầu}}{37}{figure.caption.39}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces So sánh chỉ số đánh giá của các mô hình trước và sau cải tiến}}{38}{figure.caption.42}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Đường cong học tập của ba mô hình ban đầu (mỗi mã một mô hình)}}{37}{figure.caption.39}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces F1 macro và ROC-AUC của \texttt {ensemble3} trước và sau cải tiến, 19 mã}}{42}{figure.caption.44}%
 \addvspace {10\p@ }
 \contentsfinish 

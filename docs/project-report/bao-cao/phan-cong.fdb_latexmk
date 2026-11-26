@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1794496872.97798 "phan-cong.xdv" "phan-cong.pdf" "phan-cong" 1794496873.2578 0
-  "phan-cong.xdv" 1794496872.91279 29808 395f5db4ed65d96cd25baa96f02cbbe4 "xelatex"
+["xdvipdfmx"] 1795662608.47767 "phan-cong.xdv" "phan-cong.pdf" "phan-cong" 1795662608.75961 0
+  "phan-cong.xdv" 1795662608.40427 29668 9841d31a53bda863c5bb2ee31bd44e8c "xelatex"
   (generated)
   "phan-cong.pdf"
   (rewritten before read)
-["xelatex"] 1794496870.43377 "phan-cong.tex" "phan-cong.xdv" "phan-cong" 1794496873.25631 0
+["xelatex"] 1795662605.84167 "phan-cong.tex" "phan-cong.xdv" "phan-cong" 1795662608.75812 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -183,9 +183,9 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1793111822 5948572 1a61b576b12bc32dfb907f6b2b3a4bd1 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "phan-cong.aux" 1794496872.9117 398 574e4f4d50beda37e8a41e5eddd598f9 "xelatex"
-  "phan-cong.out" 1794496872.91242 186 602c35236efc9075b2a2063aa07685a7 "xelatex"
-  "phan-cong.tex" 1794496856.61567 4275 ab32998aeae736142caa367e958ecb4e ""
+  "phan-cong.aux" 1795662608.40295 398 574e4f4d50beda37e8a41e5eddd598f9 "xelatex"
+  "phan-cong.out" 1795662608.40369 186 602c35236efc9075b2a2063aa07685a7 "xelatex"
+  "phan-cong.tex" 1795662578.21358 4254 4b9c6927e80c3bfe41b502a8e4bfd784 ""
   "preamble.tex" 1793285279.15488 6148 5ab6ee08ee15eaec7ad963317e03bee7 ""
   (generated)
   "phan-cong.aux"

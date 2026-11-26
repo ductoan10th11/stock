@@ -17,7 +17,10 @@
 \contentsline {table}{\numberline {3.12}{\ignorespaces Lợi nhuận tích lũy (\%) trên giai đoạn kiểm tra; trong ngoặc là số lần mua}}{32}{table.caption.33}%
 \contentsline {table}{\numberline {3.13}{\ignorespaces Chỉ số trên tập huấn luyện và tập kiểm tra (trung bình qua 101 fold)}}{33}{table.caption.34}%
 \contentsline {table}{\numberline {3.14}{\ignorespaces F1 macro trung bình theo năm của khối kiểm tra, gộp bốn mã}}{34}{table.caption.36}%
-\contentsline {table}{\numberline {3.15}{\ignorespaces Không gian tìm kiếm và giá trị siêu tham số tối ưu}}{37}{table.caption.40}%
-\contentsline {table}{\numberline {3.16}{\ignorespaces Đóng góp của từng cải tiến (ablation)}}{38}{table.caption.41}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces F1 macro của các biến thể (mỗi mã một mô hình, 4 mã, 101 fold); trong ngoặc là chênh lệch trung bình theo cặp fold so với \texttt {all\_default}}}{38}{table.caption.40}%
+\contentsline {table}{\numberline {3.16}{\ignorespaces Mô hình gộp 19 mã, 53 đặc trưng (trung bình $\pm $ độ lệch chuẩn qua các fold)}}{40}{table.caption.41}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Không gian tìm kiếm và giá trị siêu tham số được chọn nhiều nhất (101 fold)}}{41}{table.caption.42}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces Đóng góp của từng thay đổi (\texttt {ensemble3}, 19 mã, tập dev 20 fold; trong ngoặc là thay đổi so với dòng trên)}}{42}{table.caption.43}%
+\contentsline {table}{\numberline {3.19}{\ignorespaces Backtest danh mục theo mô hình chính, phí thực tế (alpha năm và khoảng tin cậy 95\%)}}{43}{table.caption.45}%
 \addvspace {10\p@ }
 \contentsfinish 

@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1794496863.74419 "bao_cao.xdv" "bao_cao.pdf" "bao_cao" 1794496866.36638 0
-  "bao_cao.xdv" 1794496863.66031 864068 45d5e923e0e9270ca6243bfda1e04109 "xelatex"
+["xdvipdfmx"] 1795662621.84241 "bao_cao.xdv" "bao_cao.pdf" "bao_cao" 1795662624.84094 0
+  "bao_cao.xdv" 1795662621.75727 1063672 b4441465a61e60fe9c05489bb1b2c5c5 "xelatex"
   (generated)
   "bao_cao.pdf"
   (rewritten before read)
-["xelatex"] 1794496860.54503 "bao_cao.tex" "bao_cao.xdv" "bao_cao" 1794496866.36482 0
+["xelatex"] 1795662618.52941 "bao_cao.tex" "bao_cao.xdv" "bao_cao" 1795662624.83922 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -183,12 +183,12 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1793111822 5948572 1a61b576b12bc32dfb907f6b2b3a4bd1 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "bao_cao.aux" 1794496863.65702 23588 536032194a0af99967ffe50afd94b217 "xelatex"
-  "bao_cao.lof" 1794496863.65986 2511 b45b63080735e316a770b87289651045 "xelatex"
-  "bao_cao.lot" 1794496863.6599 2624 41ad60c9d2dd19f2576c67edfd68946a "xelatex"
-  "bao_cao.out" 1794496863.65942 17347 0f30497ccbdf830bcbbf1e51e74647d5 "xelatex"
-  "bao_cao.tex" 1794496856.61439 88256 40a513fb813764322012ce636a0858bc ""
-  "bao_cao.toc" 1794496863.6598 6779 b0ffdb1ac6fb89f61c144b081b8e2a2b "xelatex"
+  "bao_cao.aux" 1795662621.75409 25170 839e4af4ebba3027f9eaf09d6e74f806 "xelatex"
+  "bao_cao.lof" 1795662621.75687 2544 8853c53fc396362adff5b7b6544381ae "xelatex"
+  "bao_cao.lot" 1795662621.75689 3354 5a2995c115a33b635753cc1b07762229 "xelatex"
+  "bao_cao.out" 1795662621.75645 17347 c70172babd14853f55c80b63676e8053 "xelatex"
+  "bao_cao.tex" 1795662618.44807 116805 f0cd1fe7846491e230f6a6970a36d40d ""
+  "bao_cao.toc" 1795662621.75681 6778 8c82761aed3c4256785fe497df21b0db "xelatex"
   "images/autocorr.png" 1793284819.72752 92045 025374c3c329d324851f5d947d9aabba ""
   "images/close_volume.png" 1793284819.72997 375467 ea66d0911b93dd6259fbd944f04e74c4 ""
   "images/confusion_matrix.png" 1793929958.64164 143605 54e39277d77fb07cde64f27222e4c6fc ""
@@ -197,7 +197,9 @@
   "images/feature_importance.png" 1793929958.793 97976 a085447755362e3502e48568729e8de5 ""
   "images/features_by_label.png" 1793284819.73269 124566 e7414730d0da3978dc4809d5f36f46f0 ""
   "images/label_dist.png" 1793284819.73411 99195 a482c989e51918e071d518a7d05bd472 ""
+  "images/learning_curve.png" 1793929958.98309 93159 9d7f10635422fa4fa238cdec8d50e6f2 ""
   "images/logo.png" 1793284819.73515 10354 e98c4c625d0c53efddf0a6aaa90e2d7b ""
+  "images/model_comparison.png" 1795662408.57264 100572 ea4143d9db99fca194b4c1b411f2c173 ""
   "images/overfitting.png" 1793929958.4688 110337 d0b395290b2690b2bc2666a7ffb87762 ""
   "images/return_dist.png" 1793284819.73689 116501 3abf87d7d73d77dddda7b26dbd2c85a5 ""
   "images/walk_forward.png" 1793284819.73824 69092 2c430ada96eb3c2f0abb089932476fe7 ""

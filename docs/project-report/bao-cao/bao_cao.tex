@@ -144,6 +144,9 @@ Chúng em xin chân thành cảm ơn!
   2 & CV    & Cross-Validation -- Kiểm định chéo \\ \hline
   3 & ROC   & Receiver Operating Characteristic \\ \hline
   4 & SVM   & Support Vector Machine -- Máy vectơ hỗ trợ \\ \hline
+  5 & IC    & Information Coefficient -- Hệ số tương quan hạng giữa điểm dự đoán và lợi suất \\ \hline
+  6 & OvR   & One-vs-Rest -- Một-đối-còn-lại \\ \hline
+  7 & MLP   & Multilayer Perceptron -- Mạng nơ-ron nhiều lớp \\ \hline
 \end{tabularx}
 \end{center}
 
@@ -191,8 +194,10 @@ với các chiến lược cơ sở.
 tiêu dùng niêm yết trên thị trường Việt Nam: TCB, CTG, ACB và VNM.
 
 \textbf{Phạm vi:} khung nến chính là 1 ngày, dùng toàn bộ lịch sử có thể lấy
-được (khoảng 8--10 năm, đến ngày 23/10/2026); mỗi mã được huấn luyện một mô
-hình riêng. Đề tài chỉ xét dự đoán một phiên phía trước dựa trên dữ liệu giá
+được (khoảng 8--10 năm, đến ngày 23/10/2026). Mô hình ban đầu huấn luyện riêng
+cho từng mã; mô hình cuối là một mô hình chung huấn luyện trên dữ liệu gộp của bốn
+mã này và 15 mã thanh khoản cao bổ sung, kết quả vẫn được báo cáo riêng cho bốn
+mã của đề bài. Đề tài chỉ xét dự đoán một phiên phía trước dựa trên dữ liệu giá
 và khối lượng, không dùng tin tức, báo cáo tài chính hay dữ liệu vĩ mô. Khung
 nến 1 giờ là phần mở rộng nếu còn thời gian.
 
@@ -1408,94 +1413,438 @@ nhóm đặc trưng.
 \label{sec:caitien}
 
 \subsection{Phân tích hạn chế của mô hình ban đầu}
-\huongdan{Chỉ ra hạn chế dựa trên bằng chứng: chênh lệch huấn luyện -- kiểm
-định, đường cong học tập, lỗi tập trung ở nhóm dữ liệu cụ thể\dots}
+Mục~\ref{sec:phantich} cho thấy ba hạn chế, mỗi hạn chế có bằng chứng định lượng:
+\begin{itemize}
+  \item \textbf{Quá khớp ở hai mô hình cây.} F1 macro trên tập huấn luyện bằng
+        $1{,}000$ nhưng trên khối kiểm tra chỉ khoảng $0{,}34$
+        (Bảng~\ref{tab:quakhop}).
+  \item \textbf{Chưa khớp ở Logistic Regression.} F1 macro trên chính tập huấn
+        luyện chỉ $0{,}408$, mô hình nghiêng về lớp ``ngang''
+        (Hình~\ref{fig:nhamlan}).
+  \item \textbf{Thêm dữ liệu không giúp.} Hình~\ref{fig:learningcurve} là đường
+        cong học tập: mỗi điểm là F1 macro trung bình của một fold (gộp các mã),
+        làm mượt bằng trung bình trượt 5 fold, trục ngang là số phiên huấn luyện
+        (750 đến khoảng 2\,400).
+\end{itemize}
 
 \begin{figure}[H]
   \centering
-  \khunghinh{10cm}{6cm}{Đường cong học tập (learning curve)}
-  \caption{Đường cong học tập của mô hình ban đầu}
+  \includegraphics[width=\textwidth]{learning_curve.png}
+  \caption{Đường cong học tập của ba mô hình ban đầu (mỗi mã một mô hình)}
   \label{fig:learningcurve}
 \end{figure}
 
+\textit{Nhận xét:}
+\begin{itemize}
+  \item F1 macro trên tập huấn luyện gần như không đổi theo kích thước tập
+        huấn luyện: $1{,}0$ với hai mô hình cây, $0{,}40$--$0{,}42$ với Logistic
+        Regression.
+  \item F1 macro trên khối kiểm tra không tăng khi có thêm dữ liệu: Logistic
+        Regression từ khoảng $0{,}35$ xuống $0{,}31$, Random Forest từ $0{,}37$
+        xuống $0{,}34$, XGBoost từ $0{,}36$ xuống $0{,}30$, luôn gần mức ngẫu
+        nhiên ($0{,}324$).
+  \item Giới hạn vì vậy nằm ở lượng thông tin trong đặc trưng của từng mã, không
+        ở số mẫu. Có thể dữ liệu cũ kém liên quan đến giai đoạn kiểm tra; giả
+        thuyết này chưa được kiểm tra.
+\end{itemize}
+
+Từ đó nhóm thử bốn hướng theo thứ tự: (1) đo đóng góp của nhóm đặc trưng và xử
+lý mất cân bằng; (2) tinh chỉnh siêu tham số để giảm quá khớp; (3) tăng thông tin
+đầu vào bằng cách gộp nhiều mã và thêm đặc trưng chéo mã; (4) kết hợp ba mô hình.
+
 \subsection{Cải tiến dữ liệu và đặc trưng}
-\huongdan{Thiết kế đặc trưng mới, lựa chọn đặc trưng, giảm chiều, xử lý
-mất cân bằng\dots và đo tác động.}
-
-\subsection{Thử nghiệm thuật toán hoặc cấu hình khác}
-\huongdan{Thử thuật toán mới hoặc phương pháp tổ hợp (Bagging, Boosting,
-Voting/Stacking\dots).}
-
-\subsection{Tối ưu hóa siêu tham số}
-\huongdan{Tìm kiếm bằng Grid/Random Search hoặc Bayesian Optimization trên
-kiểm định chéo; không dùng tập kiểm tra để chọn siêu tham số.}
+\begin{sloppypar}
+\textbf{Nhóm đặc trưng và mất cân bằng lớp (mỗi mã một mô hình).}
+\texttt{scripts/tune\_models.py} chạy lại đúng 101 fold của Mục~\ref{sec:ketqua}
+cho các biến thể ở Bảng~\ref{tab:bienthe}. Lần chạy này dùng phiên bản thư viện
+mới hơn (scikit-learn 1.9.1, XGBoost 3.4.1), nên XGBoost cấu hình mặc định cho F1
+macro $0{,}348$ thay vì $0{,}342$ ở Bảng~\ref{tab:sosanh}; Logistic Regression và
+hai mô hình cơ sở giống hệt. Mọi so sánh trong bảng dùng biến thể
+\texttt{all\_default} chạy cùng môi trường làm mốc.
+\end{sloppypar}
 
 \begin{table}[H]
   \centering
-  \caption{Không gian tìm kiếm và giá trị siêu tham số tối ưu}
-  \label{tab:sieuthamso}
-  \begin{tabular}{llc}
+  \caption{F1 macro của các biến thể (mỗi mã một mô hình, 4 mã, 101 fold); trong ngoặc là chênh lệch trung bình theo cặp fold so với \texttt{all\_default}}
+  \label{tab:bienthe}
+  \small\resizebox{\textwidth}{!}{\begin{tabular}{llccc}
     \toprule
-    \textbf{Siêu tham số} & \textbf{Không gian tìm kiếm} & \textbf{Giá trị tối ưu} \\
+    \textbf{Biến thể} & \textbf{Thay đổi} & \textbf{Logistic} & \textbf{Random Forest} & \textbf{XGBoost} \\
     \midrule
-    \texttt{n\_estimators} & $\{100, 300, 500\}$   & \dots \\
-    \texttt{max\_depth}    & $\{5, 10, 20, \text{None}\}$ & \dots \\
-    \dots & \dots & \dots \\
+    \texttt{all\_default}  & 25 đặc trưng, mặc định        & $0{,}322$ & $0{,}346$ & $0{,}348$ \\
+    \texttt{core\_default} & chỉ 12 đặc trưng lõi          & $0{,}292$ ($-0{,}031$) & $0{,}338$ ($-0{,}008$) & $0{,}333$ ($-0{,}015$) \\
+    \texttt{all\_balanced} & thêm \texttt{class\_weight}   & $0{,}333$ ($+0{,}011$) & $0{,}350$ ($+0{,}004$) & $0{,}351$ ($+0{,}003$) \\
+    \texttt{core\_tuned}   & 12 đặc trưng, tinh chỉnh      & $0{,}295$ ($-0{,}028$) & $0{,}323$ ($-0{,}023$) & $0{,}332$ ($-0{,}016$) \\
+    \texttt{all\_tuned}    & 25 đặc trưng, tinh chỉnh      & $0{,}320$ ($-0{,}003$) & $0{,}325$ ($-0{,}021$) & $0{,}345$ ($-0{,}003$) \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
-\section{So sánh trước và sau cải tiến}
-\huongdan{Bảng so sánh cùng dữ liệu, cùng cách chia, cùng chỉ số; thể hiện
-đóng góp của từng thay đổi (ablation).}
+\textit{Nhận xét:}
+\begin{itemize}
+  \item \textbf{Nhóm đặc trưng bổ trợ có ích.} Bỏ 13 đặc trưng bổ trợ làm F1 macro
+        giảm ở cả ba mô hình, rõ nhất ở Logistic Regression ($-0{,}031$, sai số
+        chuẩn $0{,}007$), khi đó mô hình còn thấp hơn ngẫu nhiên $0{,}033$. Mười
+        hai chỉ báo theo đề bài một mình không đủ.
+  \item \textbf{Trọng số lớp chỉ giúp ít.} \texttt{class\_weight} tăng F1 của
+        Logistic Regression $0{,}011$; với hai mô hình cây mức tăng nằm trong sai
+        số chuẩn. Điều này hợp lý vì nhãn đã gần cân bằng
+        (Mục~\ref{sec:ketqua}).
+\end{itemize}
+
+\textbf{Gộp nhiều mã và mở rộng đặc trưng.} Vì thêm phiên của cùng một mã không
+giúp, nhóm tăng thông tin theo chiều ngang: huấn luyện \emph{một mô hình chung}
+trên dữ liệu gộp của nhiều mã thay cho mỗi mã một mô hình.
+\begin{itemize}
+  \item \textbf{Chọn mã.} 35 mã thanh khoản cao được thu thập thêm bằng
+        \texttt{crawl.py}; \texttt{scripts/screen\_symbols.py} chấm chất lượng dữ
+        liệu thô với tiêu chí đặt trước khi huấn luyện bất kỳ mô hình nào: ít
+        nhất 2\,400 phiên, thiếu không quá 3 phiên, không có ngày khối lượng bằng
+        0, không quá 3 nến sai OHLC, không có ngày biến động trên $7{,}5\%$, tỷ lệ
+        ngày giá không đổi dưới $10\%$. 15 mã đạt (HPG, FPT, SSI, MWG, STB, MSN,
+        MBB, VCB, VJC, BID, DPM, PVD, GAS, PNJ, REE). Cùng bốn mã của đề bài, tập
+        dữ liệu gộp có 19 mã, 45\,554 dòng từ 22/02/2017 đến 04/11/2026
+        (\texttt{scripts/panel\_data.py}).
+  \item \textbf{Đặc trưng mở rộng (53).} Ngoài 25 đặc trưng ban đầu có thêm 13
+        đặc trưng riêng từng mã (lợi suất 10/20/60 phiên, biến động dài hạn,
+        khoảng cách tới đỉnh và đáy 60 phiên), 10 đặc trưng thị trường tính từ
+        chính 19 mã trong cùng ngày (lợi suất trung bình, độ phân tán, tỷ lệ mã
+        tăng, lợi suất tương đối) và 5 hạng phân vị chéo mã. Mọi đặc trưng tại
+        ngày $t$ chỉ dùng dữ liệu đến hết ngày $t$; tùy chọn \texttt{--verify}
+        dựng lại dữ liệu bị cắt ở 6 mốc ngẫu nhiên và các đặc trưng trước mốc cắt
+        giống hệt bản đầy đủ.
+  \item \textbf{Giao thức.} Walk-forward theo ngày: 750 ngày huấn luyện ban đầu,
+        khối kiểm tra 63 ngày, cách 1 ngày. Các fold có khối kiểm tra bắt đầu
+        trước 01/01/2025 (20 fold) là tập \emph{dev}, dùng để so sánh và chọn cấu
+        hình; 6 fold từ 01/01/2025 là tập \emph{xác nhận}. Đối chứng ``mỗi mã một
+        mô hình'' chạy cùng 19 mã, cùng fold, cùng siêu tham số.
+  \item \textbf{Hai thước đo bổ sung} vì mô hình gộp chấm điểm nhiều mã cùng một
+        ngày: AUC tăng/giảm (ROC-AUC chỉ trên các phiên có hướng, điểm
+        $p_{\text{tăng}} - p_{\text{giảm}}$) và IC (hệ số tương quan hạng
+        Spearman giữa điểm và lợi suất ngày kế tiếp của các mã trong cùng một
+        ngày, lấy trung bình qua các ngày).
+\end{itemize}
+
+\textbf{Kiểm tra rò rỉ.} IC của mô hình gộp (khoảng $0{,}10$) cao gấp đôi mô hình
+từng mã, nên nhóm kiểm tra trước khi dùng. Dự đoán chỉ dựa trên lợi suất trung
+bình quá khứ của từng mã có IC $0{,}007$ ($t = 1{,}0$), nên mô hình không chỉ học
+lại ``mã nào từng tăng thì tiếp tục tăng''. Một đặc trưng đơn lẻ không cần huấn
+luyện, \texttt{ret\_3}, đã có IC chéo mã $-0{,}050$ ($t = -8{,}2$) và đúng dấu ở cả
+10 năm: tín hiệu chủ yếu là \emph{đảo chiều ngắn hạn} (mã giảm trong 3 phiên qua
+có xu hướng tốt hơn ở phiên kế tiếp).
+
+\textbf{Các hướng không giúp.} Thêm 8 đặc trưng VN-Index không cải thiện (IC dev
+$0{,}105$ so với $0{,}109$) vì các đặc trưng thị trường tính từ 19 mã đã chứa
+thông tin đó. Nhãn tương đối (chia ba theo hạng lợi suất trong ngày) cho IC dev
+cao hơn ($0{,}122$) nhưng không được xác nhận từ 2025 ($0{,}101$ so với $0{,}102$
+của nhãn tuyệt đối), nên nhóm giữ nhãn tuyệt đối đúng định nghĩa của đề bài.
+Chân trời dài hơn làm tín hiệu yếu đi: IC giảm từ $0{,}122$ (1 ngày) xuống
+$0{,}089$, $0{,}060$, $0{,}059$, $0{,}047$ (3, 5, 10, 20 ngày).
+
+\subsection{Thử nghiệm thuật toán hoặc cấu hình khác}
+Với dữ liệu gộp, siêu tham
+số được đặt cố định từ đầu theo hướng điều chuẩn mạnh, không tinh chỉnh trên
+khối kiểm tra: Logistic Regression \texttt{C = 0.1}; Random Forest 300 cây,
+\texttt{min\_samples\_leaf = 50}; XGBoost 300 cây, \texttt{max\_depth = 4},
+\texttt{learning\_rate = 0.05}, \texttt{subsample = colsample\_bytree = 0.8},
+\texttt{min\_child\_weight = 20}. Ba cách kết hợp hoặc thay thế được thử:
+\begin{itemize}
+  \item \textbf{\texttt{ensemble3}} (soft voting): trung bình xác suất của ba mô
+        hình trên. Lấy trung bình giảm phương sai khi các mô hình mắc lỗi khác
+        nhau (Hình~\ref{fig:nhamlan} cho thấy Logistic Regression và hai mô hình
+        cây lệch về các lớp khác nhau).
+  \item \textbf{Mô hình hai giai đoạn:} một mô hình phân biệt ``ngang'' với ``có
+        hướng'', một mô hình phân biệt tăng với giảm trên các phiên có hướng, rồi
+        ghép thành ba xác suất. IC dev $0{,}104$, không hơn huấn luyện trực tiếp
+        ($0{,}105$).
+  \item \textbf{Mạng nơ-ron MLP} (PyTorch, 3 hạt giống): IC $0{,}086$ đến $0{,}108$,
+        thấp hơn XGBoost cùng cấu hình.
+\end{itemize}
+Bảng~\ref{tab:toiuu} là kết quả của cấu hình được chọn (gộp 19 mã, 53 đặc trưng,
+nhãn tuyệt đối).
 
 \begin{table}[H]
   \centering
-  \caption{Đóng góp của từng cải tiến (ablation)}
-  \label{tab:ablation}
-  \begin{tabular}{lcc}
+  \caption{Mô hình gộp 19 mã, 53 đặc trưng (trung bình $\pm$ độ lệch chuẩn qua các fold)}
+  \label{tab:toiuu}
+  \small\setlength{\tabcolsep}{4pt}\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
     \toprule
-    \textbf{Cấu hình} & \textbf{F1-score (CV)} & \textbf{Thay đổi} \\
+    & \multicolumn{3}{c}{\textbf{Dev (20 fold)}} & \multicolumn{3}{c}{\textbf{Xác nhận (6 fold)}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Mô hình} & \textbf{Accuracy} & \textbf{F1 macro} & \textbf{ROC-AUC} & \textbf{Accuracy} & \textbf{F1 macro} & \textbf{ROC-AUC} \\
     \midrule
-    Mô hình ban đầu                      & \dots & -- \\
-    + Đặc trưng mới                      & \dots & \dots \\
-    + Xử lý mất cân bằng                 & \dots & \dots \\
-    + Tối ưu siêu tham số                & \dots & \dots \\
+    \texttt{ensemble3}  & $0{,}417 \pm 0{,}034$ & $0{,}380 \pm 0{,}030$ & $0{,}580 \pm 0{,}026$ & $0{,}413 \pm 0{,}020$ & $0{,}401 \pm 0{,}015$ & $0{,}590 \pm 0{,}009$ \\
+    XGBoost             & $0{,}411 \pm 0{,}037$ & $0{,}378 \pm 0{,}028$ & $0{,}576 \pm 0{,}029$ & $0{,}404 \pm 0{,}027$ & $0{,}389 \pm 0{,}019$ & $0{,}583 \pm 0{,}011$ \\
+    Random Forest       & $0{,}417 \pm 0{,}030$ & $0{,}376 \pm 0{,}030$ & $0{,}577 \pm 0{,}024$ & $0{,}407 \pm 0{,}018$ & $0{,}393 \pm 0{,}012$ & $0{,}586 \pm 0{,}007$ \\
+    Logistic Regression & $0{,}404 \pm 0{,}030$ & $0{,}371 \pm 0{,}029$ & $0{,}567 \pm 0{,}024$ & $0{,}410 \pm 0{,}012$ & $0{,}403 \pm 0{,}009$ & $0{,}586 \pm 0{,}008$ \\
+    Cơ sở: lớp đa số    & $0{,}364$ & $0{,}177$ & $0{,}500$ & $0{,}343$ & $0{,}170$ & $0{,}500$ \\
+    Cơ sở: ngẫu nhiên   & --        & $0{,}330$ & --        & --        & $0{,}332$ & -- \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
+\end{table}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Cả bốn mô hình vượt hai mô hình cơ sở ở cả dev và xác nhận: Accuracy hơn
+        lớp đa số khoảng $0{,}05$, F1 macro hơn ngẫu nhiên khoảng $0{,}05$ (dev) và
+        $0{,}07$ (xác nhận), ROC-AUC $0{,}57$--$0{,}59$.
+  \item Điều chuẩn mạnh làm Logistic Regression tiến sát hai mô hình cây (F1 dev
+        $0{,}371$ so với $0{,}376$--$0{,}378$), khác hẳn khoảng cách ở mô hình từng
+        mã.
+  \item \texttt{ensemble3} cao nhất ở dev nhưng chỉ hơn XGBoost $0{,}002$ F1 và
+        $0{,}004$ ROC-AUC, nhỏ hơn nhiều so với độ lệch chuẩn giữa các fold
+        ($0{,}03$). Ở giai đoạn xác nhận thứ hạng lẫn lộn (Logistic Regression có
+        F1 $0{,}403$, cao hơn \texttt{ensemble3} $0{,}401$). Không thể khẳng định
+        \texttt{ensemble3} tốt hơn rõ rệt mô hình đơn lẻ.
+  \item Độ lệch chuẩn giữa các fold giảm từ khoảng $0{,}06$ (mô hình từng mã) xuống
+        khoảng $0{,}03$, do mỗi khối kiểm tra có khoảng 1\,200 dòng của 19 mã thay
+        vì 63 dòng của một mã.
+\end{itemize}
+
+\subsection{Tối ưu hóa siêu tham số}
+Tinh chỉnh được làm cho mô hình từng mã (biến thể \texttt{core\_tuned},
+\texttt{all\_tuned} ở Bảng~\ref{tab:bienthe}). Trong mỗi fold, 20\% cuối của tập
+huấn luyện (theo thời gian, cách 1 phiên) làm tập kiểm định; \texttt{GridSearchCV}
+với một lần chia cố định chấm bằng F1 macro, \texttt{refit=True} huấn luyện lại
+trên toàn bộ tập huấn luyện của fold. Khối kiểm tra không được dùng để chọn siêu
+tham số. Bảng~\ref{tab:sieuthamso} là không gian tìm kiếm và giá trị được chọn
+nhiều nhất qua 101 fold (biến thể \texttt{all\_tuned}).
+
+\begin{table}[H]
+  \centering
+  \caption{Không gian tìm kiếm và giá trị siêu tham số được chọn nhiều nhất (101 fold)}
+  \label{tab:sieuthamso}
+  \small\resizebox{\textwidth}{!}{\begin{tabular}{llll}
+    \toprule
+    \textbf{Mô hình} & \textbf{Siêu tham số} & \textbf{Không gian tìm kiếm} & \textbf{Chọn nhiều nhất (số fold)} \\
+    \midrule
+    Logistic Regression & \texttt{C} & $\{0{,}01;\ 0{,}1;\ 1;\ 10\}$ & $0{,}01$ (42), $10$ (26) \\
+    Random Forest & \texttt{max\_depth} $\times$ \texttt{min\_samples\_leaf} & $\{3, 5, 8\} \times \{5, 20\}$ & $(8, 5)$ (34), $(8, 20)$ (30) \\
+    XGBoost & \texttt{max\_depth} $\times$ \texttt{learning\_rate} & $\{2, 3, 5\} \times \{0{,}03;\ 0{,}1\}$ & $(5;\ 0{,}1)$ (21), $(2;\ 0{,}1)$ (19) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item Tinh chỉnh giảm mức ghi nhớ tập huấn luyện (F1 huấn luyện của Random Forest
+        từ $1{,}000$ xuống $0{,}693$, XGBoost xuống $0{,}831$) nhưng không làm tăng
+        F1 macro trên khối kiểm tra; Random Forest còn giảm $0{,}021$
+        (Bảng~\ref{tab:bienthe}). Giảm quá khớp không đồng nghĩa với tổng quát hóa
+        tốt hơn khi dữ liệu thiếu tín hiệu.
+  \item Giá trị được chọn không ổn định: sáu tổ hợp của XGBoost được chọn từ 14
+        đến 21 lần, Logistic Regression chọn cả hai đầu của lưới (\texttt{C =
+        0.01} và \texttt{10}). Tập kiểm định chỉ khoảng 150 đến 480 mẫu, quá nhiễu
+        để phân biệt các cấu hình.
+  \item Vì vậy mô hình gộp không tinh chỉnh mà dùng siêu tham số điều chuẩn cố định
+        từ đầu; tinh chỉnh trong từng fold cho mô hình gộp là việc chưa làm.
+\end{itemize}
+
+\section{So sánh trước và sau cải tiến}
+Bảng~\ref{tab:ablation} và Hình~\ref{fig:sosanhmohinh} so sánh \texttt{ensemble3}
+qua từng thay đổi trên cùng 19 mã, cùng fold, cùng siêu tham số và cùng chỉ số
+(\texttt{results/research/summary.csv}). Dòng đầu là mô hình từng mã với 25 đặc
+trưng, tức cấu hình ban đầu chạy theo giao thức mới.
+
+\begin{table}[H]
+  \centering
+  \caption{Đóng góp của từng thay đổi (\texttt{ensemble3}, 19 mã, tập dev 20 fold; trong ngoặc là thay đổi so với dòng trên)}
+  \label{tab:ablation}
+  \small\setlength{\tabcolsep}{4pt}\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+    \toprule
+    \textbf{Cấu hình} & \textbf{F1 macro} & \textbf{ROC-AUC} & \textbf{AUC tăng/giảm} & \textbf{IC} \\
+    \midrule
+    Mỗi mã một mô hình, 25 đặc trưng & $0{,}368$ & $0{,}558$ & $0{,}530$ & $0{,}052$ \\
+    + 53 đặc trưng                   & $0{,}374$ ($+0{,}006$) & $0{,}562$ ($+0{,}004$) & $0{,}540$ ($+0{,}010$) & $0{,}054$ ($+0{,}002$) \\
+    Gộp 19 mã, 25 đặc trưng          & $0{,}377$ & $0{,}573$ & $0{,}553$ & $0{,}105$ \\
+    + 53 đặc trưng (mô hình chính)   & $0{,}380$ ($+0{,}003$) & $0{,}580$ ($+0{,}007$) & $0{,}565$ ($+0{,}012$) & $0{,}109$ ($+0{,}004$) \\
+    \midrule
+    Mô hình chính, tập xác nhận      & $0{,}401$ & $0{,}590$ & $0{,}592$ & $0{,}102$ \\
+    \bottomrule
+  \end{tabular}}
 \end{table}
 
 \begin{figure}[H]
   \centering
-  \khunghinh{10cm}{6cm}{Biểu đồ so sánh các mô hình\\(có nhãn trục, đơn vị)}
-  \caption{So sánh chỉ số đánh giá của các mô hình trước và sau cải tiến}
+  \includegraphics[width=\textwidth]{model_comparison.png}
+  \caption{F1 macro và ROC-AUC của \texttt{ensemble3} trước và sau cải tiến, 19 mã}
   \label{fig:sosanhmohinh}
 \end{figure}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item \textbf{Gộp mã là thay đổi có tác dụng lớn nhất.} Với cùng 25 đặc trưng,
+        chuyển từ mỗi mã một mô hình sang mô hình gộp tăng IC từ $0{,}052$ lên
+        $0{,}105$, AUC tăng/giảm từ $0{,}530$ lên $0{,}553$ và ROC-AUC thêm
+        $0{,}015$. F1 macro chỉ tăng $0{,}009$: lợi thế nằm ở chất lượng xếp hạng
+        xác suất hơn là ở nhãn dự đoán.
+  \item \textbf{Đặc trưng mở rộng giúp thêm ít,} cả khi chạy từng mã lẫn gộp mã
+        (ROC-AUC $+0{,}004$ và $+0{,}007$).
+  \item \textbf{Kết quả giữ được ở giai đoạn xác nhận} (từ 2025): F1 macro
+        $0{,}401$, ROC-AUC $0{,}590$, IC $0{,}102$. Mô hình từng mã cùng giai đoạn
+        chỉ đạt ROC-AUC $0{,}570$, IC $0{,}060$.
+  \item \textbf{Trên riêng bốn mã của đề bài} (cùng điểm dự đoán, chỉ tính trên
+        TCB, CTG, VNM, ACB), mô hình gộp tăng AUC tăng/giảm từ $0{,}550$ lên
+        $0{,}565$ ở dev và từ $0{,}559$ lên $0{,}592$ ở xác nhận, IC từ $0{,}043$
+        lên $0{,}094$ (dev). F1 macro trên bốn mã thì không tăng ($0{,}375$ so với
+        $0{,}384$ ở dev).
+  \item So với kết quả ban đầu ở Bảng~\ref{tab:sosanh} (F1 macro $0{,}322$--$0{,}347$,
+        ROC-AUC $0{,}52$--$0{,}54$), mô hình chính cao hơn, nhưng hai bảng khác giao
+        thức (4 mã, 101 fold so với 19 mã, 26 fold) nên chỉ so sánh định tính;
+        so sánh định lượng dựa vào Bảng~\ref{tab:ablation}.
+\end{itemize}
 
 \section{Khả năng tổng quát hóa và lựa chọn mô hình cuối}
 
 \subsection{Khả năng tổng quát hóa}
-\huongdan{Đánh giá mô hình cuối trên tập kiểm tra giữ lại; so sánh với kết
-quả kiểm định chéo; nhận xét độ ổn định qua các fold/lần chạy.}
+\textbf{Ổn định qua các fold và giai đoạn.} Mô hình chính hơn dự đoán ngẫu nhiên
+ở cả dev và xác nhận; độ lệch chuẩn F1 macro giữa các fold khoảng $0{,}03$ (dev)
+và $0{,}015$ (xác nhận). Kết luận ``mô hình gộp tốt hơn mô hình cơ sở và hơn mô
+hình từng mã'' giữ nguyên giữa hai giai đoạn; thứ hạng giữa bốn thuật toán thì
+không.
+
+\textbf{Mô phỏng giao dịch.} \texttt{scripts/final\_backtest.py} dùng điểm
+$p_{\text{tăng}} - p_{\text{giảm}}$ ngoài mẫu: mỗi ngày mua nhóm $20\%$ mã điểm cao
+nhất (4 trong 19 mã), tỷ trọng bằng nhau, vào và ra ở giá đóng cửa, phí mua
+$0{,}15\%$, phí bán $0{,}25\%$ (gồm thuế). Cách \emph{chọn lại mỗi ngày} đổi danh
+mục hằng ngày; cách \emph{giữ vị thế} chỉ bán khi hạng của mã tụt quá 2 lần
+ngưỡng chọn, để giảm số lần giao dịch. Alpha là hệ số chặn (quy năm) khi hồi quy
+lợi suất danh mục lên chuẩn so sánh (19 mã tỷ trọng bằng nhau), khoảng tin cậy
+$95\%$ bằng bootstrap theo khối 10 ngày.
+
+\begin{table}[H]
+  \centering
+  \caption{Backtest danh mục theo mô hình chính, phí thực tế (alpha năm và khoảng tin cậy 95\%)}
+  \label{tab:backtestcuoi}
+  \small\setlength{\tabcolsep}{4pt}\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+    \toprule
+    \textbf{Chiến lược} & \textbf{Giai đoạn} & \textbf{Lợi suất năm} & \textbf{Sharpe} & \textbf{Sụt giảm tối đa} & \textbf{Alpha năm} & \textbf{Beta} \\
+    \midrule
+    Chuẩn: 19 mã           & dev      & $22{,}8\%$ & $0{,}99$ & $-34{,}7\%$ & --                                 & $1{,}00$ \\
+                           & xác nhận & $12{,}6\%$ & $0{,}58$ & $-21{,}5\%$ & --                                 & $1{,}00$ \\
+    Chọn lại mỗi ngày      & dev      & $7{,}6\%$  & $0{,}26$ & $-37{,}4\%$ & $-17{,}8\%$ $[-28{,}5;\ -6{,}5]$   & $1{,}11$ \\
+                           & xác nhận & $11{,}2\%$ & $0{,}41$ & $-34{,}7\%$ & $-1{,}9\%$ $[-24{,}5;\ +20{,}9]$   & $1{,}04$ \\
+    Giữ vị thế             & dev      & $25{,}3\%$ & $0{,}87$ & $-37{,}9\%$ & $0{,}0\%$ $[-11{,}5;\ +11{,}9]$    & $1{,}11$ \\
+                           & xác nhận & $22{,}3\%$ & $0{,}80$ & $-37{,}8\%$ & $+9{,}1\%$ $[-17{,}9;\ +37{,}0]$   & $1{,}04$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item \textbf{Trước phí có tín hiệu rõ.} Khi chưa tính phí, alpha của cách chọn
+        lại mỗi ngày là $+46{,}3\%$ (dev) và $+61{,}4\%$ (xác nhận) mỗi năm, khoảng
+        tin cậy không chứa 0. Không danh mục nào trong 200 danh mục chọn mã ngẫu
+        nhiên cùng quy tắc đạt mức này (alpha ngẫu nhiên trung bình $-0{,}6\%$).
+  \item \textbf{Sau phí không còn alpha có ý nghĩa.} Danh mục phải mua mới khoảng
+        $64\%$ giá trị mỗi ngày nên phí ăn hết lợi thế. Cách giữ vị thế giảm lượng
+        mua còn $40\%$ và đưa alpha về $0{,}0\%$ (dev) và $+9{,}1\%$ (xác nhận), khoảng
+        tin cậy vẫn chứa 0. Tổng lợi suất của cách giữ vị thế ở dev là $+187\%$ so
+        với chuẩn $+173\%$; ACB và TCB mua và nắm giữ đạt $+209\%$ và $+157\%$.
+  \item \textbf{Rủi ro không thấp hơn chuẩn:} beta $1{,}04$--$1{,}11$, sụt giảm tối đa
+        đến $-38\%$.
+  \item Backtest chưa mô hình hóa quy tắc thanh toán T+2 (cổ phiếu mua hôm nay
+        chưa bán được ngày hôm sau) và giả định khớp ở giá đóng cửa, nên kết quả
+        chọn lại mỗi ngày chỉ phản ánh chất lượng tín hiệu.
+\end{itemize}
 
 \subsection{Lựa chọn mô hình cuối cùng}
-\huongdan{Lựa chọn dựa trên đánh đổi giữa độ chính xác, độ ổn định, thời gian
-và khả năng diễn giải; giải thích vì sao cải tiến có/không hiệu quả.}
+\textbf{Mô hình cuối: một mô hình chung huấn luyện trên dữ liệu gộp 19 mã, khung
+ngày, 53 đặc trưng, nhãn tuyệt đối ba lớp ($\theta = 0{,}5\%$), kết hợp Logistic
+Regression, Random Forest và XGBoost bằng trung bình xác suất
+(\texttt{ensemble3}).} Lý do, theo thứ tự:
+\begin{enumerate}
+  \item \textbf{Độ chính xác:} cao nhất ở dev về F1 macro và ROC-AUC
+        (Bảng~\ref{tab:toiuu}), kết quả giữ được ở giai đoạn xác nhận.
+  \item \textbf{Độ ổn định:} lấy trung bình ba mô hình có lỗi khác nhau giảm rủi ro
+        chọn nhầm một thuật toán khi thứ hạng giữa chúng thay đổi theo giai đoạn.
+  \item \textbf{Thời gian:} huấn luyện lại trên toàn bộ dữ liệu mất khoảng 5 giây (XGBoost chạy trên GPU); nạp mô hình
+        và dự đoán 19 mã của một ngày mất dưới 1 giây trên CPU.
+  \item \textbf{Khả năng diễn giải:} độ quan trọng đặc trưng của các mô hình cây gần
+        như phẳng, nên không thuật toán nào giải thích tốt hơn hẳn; tín hiệu chính
+        đã được nhận diện riêng là đảo chiều ngắn hạn.
+\end{enumerate}
+
+Cải tiến có hiệu quả vì gộp mã cho mô hình thêm thông tin chéo mã (một mã so với
+các mã khác cùng ngày), là loại thông tin mà mô hình từng mã không thể có;
+tinh chỉnh siêu tham số và trọng số lớp không hiệu quả vì chúng chỉ thay đổi cách
+mô hình khớp với cùng một lượng tín hiệu ít ỏi. Phương án thay thế gần ngang là
+XGBoost đơn lẻ cùng cấu hình (F1 $0{,}378$, ROC-AUC $0{,}576$). Mô hình từng mã
+(Mục~\ref{sec:ketqua}) giữ làm mô hình đối chứng.
+
+Giới hạn của lựa chọn: nhóm đã thử khoảng 16 cấu hình gộp và từng mã cùng các
+biến thể tinh chỉnh. Việc chọn chỉ dựa trên dev, nhưng kết quả xác nhận được in
+ra cho mọi cấu hình, nên đây là kiểm tra ngoài mẫu chứ không phải thử nghiệm một
+lần đúng nghĩa, và các khoảng tin cậy có xu hướng lạc quan.
+
+Mô hình cuối được huấn luyện lại một lần trên toàn bộ dữ liệu có nhãn
+(\texttt{scripts/train\_final\_model.py}, lưu ở \texttt{models/ensemble3\_pooled\_1D/})
+và dùng trong ứng dụng demo: \texttt{scripts/predict\_daily.py} chấm điểm 19 mã sau
+mỗi phiên, backend FastAPI và giao diện web hiển thị dự đoán, backtest và tài
+khoản giao dịch giả lập (paper trading).
 
 \section{Kết luận chương 3}
-\huongdan{Tóm tắt kết quả chính của chương.}
+Dữ liệu nến ngày của bốn mã sau khi làm sạch và tạo 25 đặc trưng cho phép huấn
+luyện ba mô hình mỗi mã một mô hình với walk-forward 101 fold. Các mô hình này
+chỉ hơn dự đoán ngẫu nhiên khoảng $0{,}02$ F1 macro, hai mô hình cây quá khớp
+nặng và thêm dữ liệu không cải thiện kết quả. Bổ sung nhóm đặc trưng, trọng số lớp
+và tinh chỉnh siêu tham số không thay đổi đáng kể kết quả. Thay đổi có hiệu quả là
+huấn luyện một mô hình chung trên 19 mã với 53 đặc trưng: \texttt{ensemble3} đạt
+F1 macro $0{,}380$ và ROC-AUC $0{,}580$ ở dev, $0{,}401$ và $0{,}590$ ở giai đoạn xác
+nhận, IC tăng gấp đôi so với mô hình từng mã. Tín hiệu này chủ yếu là đảo chiều
+ngắn hạn; trước phí nó tạo alpha dương rõ, nhưng với phí giao dịch thực tế thì
+lợi nhuận vượt chuẩn chưa khác 0 có ý nghĩa.
 
 \unnumberedchapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
 
 \section*{1. Kết quả đạt được}
-\huongdan{Tóm tắt các kết quả chính so với mục tiêu đặt ra ở phần Mở đầu,
-kèm số liệu cụ thể của mô hình cuối.}
+Đối chiếu với các mục tiêu ở Bảng~\ref{tab:muctieu}:
+\begin{itemize}
+  \item \textbf{F1 macro cao hơn dự đoán ngẫu nhiên: đạt.} Mô hình cuối đạt
+        $0{,}380$ (dev) và $0{,}401$ (xác nhận) so với $0{,}330$ và $0{,}332$; mô hình
+        từng mã ban đầu chỉ hơn khoảng $0{,}02$.
+  \item \textbf{ROC-AUC lớn hơn $0{,}5$: đạt.} $0{,}580$ (dev) và $0{,}590$ (xác nhận).
+  \item \textbf{Lợi nhuận không thấp hơn mua và nắm giữ: chưa đạt.} Backtest chỉ mua
+        theo từng mã thua mua và nắm giữ ở ba trên bốn mã; danh mục theo mô hình
+        cuối có alpha trước phí $+46\%$ đến $+61\%$ mỗi năm nhưng sau phí chưa khác 0
+        có ý nghĩa.
+  \item \textbf{Ổn định, chênh lệch huấn luyện--kiểm tra nhỏ: đạt một phần.} Độ lệch
+        chuẩn F1 giữa các fold giảm từ khoảng $0{,}06$ xuống $0{,}03$ và kết quả giữ
+        được ở giai đoạn xác nhận, nhưng thứ hạng giữa các thuật toán thay đổi theo
+        giai đoạn.
+\end{itemize}
+Ngoài ra, nhóm xây dựng được quy trình chạy lại từ đầu đến cuối (thu thập, làm
+sạch, tạo đặc trưng, huấn luyện, đánh giá) với các bước kiểm tra chống rò rỉ dữ
+liệu, và một ứng dụng web demo dự đoán hằng ngày cho 19 mã.
 
 \section*{2. Hạn chế}
-\huongdan{Các hạn chế còn tồn tại về dữ liệu, mô hình, phương pháp đánh giá.}
+\begin{itemize}
+  \item \textbf{Tín hiệu yếu:} Accuracy chỉ khoảng $0{,}41$, mô hình đoán đúng hướng
+        phiên kế tiếp hơn đoán mò vài điểm phần trăm; tín hiệu suy giảm nhanh khi
+        chân trời dự đoán dài hơn.
+  \item \textbf{Đánh giá:} nhiều cấu hình được so sánh và kết quả xác nhận đã được
+        xem cho mọi cấu hình, không hiệu chỉnh cho số lần thử; giai đoạn xác nhận chỉ
+        có 6 fold. Các mã cùng thị trường tương quan mạnh nên số quan sát độc lập ít
+        hơn số dòng.
+  \item \textbf{Backtest đơn giản:} chưa mô hình hóa T+2, trượt giá, thanh khoản; khớp
+        ở giá đóng cửa; kết luận nhạy với mức phí giả định.
+  \item \textbf{Dữ liệu:} 19 mã được chọn theo thanh khoản và độ dài lịch sử hiện tại
+        nên có thiên lệch sống sót; mẫu 2017--2026 chủ yếu là thị trường tăng; chỉ
+        dùng giá và khối lượng, không dùng tin tức hay báo cáo tài chính.
+\end{itemize}
 
 \section*{3. Hướng phát triển}
-\huongdan{Các hướng phát triển khả thi trong tương lai.}
+\begin{itemize}
+  \item Mô hình hóa T+2, vào lệnh ở giá mở cửa phiên sau và giữ vị thế tối thiểu 2--3
+        phiên, rồi đo lại alpha sau phí; chỉ giao dịch khi điểm vượt ngưỡng để giảm
+        số lần giao dịch.
+  \item Dùng nhật ký dự đoán hằng ngày của ứng dụng demo làm phép kiểm tra ngoài mẫu
+        thật sự trên dữ liệu chưa từng thấy.
+  \item Tinh chỉnh siêu tham số của mô hình gộp trong từng fold, thử cửa sổ huấn
+        luyện trượt độ dài cố định.
+  \item Mở rộng tập mã (kể cả mã đã hủy niêm yết) để giảm thiên lệch sống sót, bổ
+        sung dữ liệu cơ bản và tin tức.
+\end{itemize}
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
@@ -1573,19 +1922,57 @@ Research, Greensboro.
 \end{itemize}
 
 \section{Các bước thực hiện}
-Từ thư mục gốc của dự án, tạo môi trường, cài thư viện, làm sạch toàn bộ sáu
-khung nến rồi tạo tập đặc trưng và nhãn cho khung 1D bằng các lệnh sau:
+Từ thư mục gốc của dự án, tạo môi trường và cài thư viện (trên Windows thay
+\texttt{.venv/bin/python} bằng \texttt{.venv/Scripts/python}):
 
 \begin{lstlisting}[language=bash,numbers=none]
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python scripts/clean_data.py
-.venv/Scripts/python scripts/preprocess_data.py
+.venv/bin/python -m pip install -r requirements.txt
 \end{lstlisting}
 
-Các tệp trung gian được ghi vào \texttt{data/cleaned/<KHUNG>/}; tập sẵn sàng
-cho mô hình được ghi vào \texttt{data/processed/<KHUNG>/}. Hai loại tệp
-\texttt{cleaning\_summary.csv} và \texttt{preprocessing\_summary.csv} lưu số
-dòng trước--sau để kiểm tra khả năng chạy lại. Các lệnh huấn luyện, đánh giá và
-demo sẽ được bổ sung khi các mô-đun tương ứng hoàn thành.
+\textbf{Tiền xử lý bốn mã của đề bài.} Làm sạch sáu khung nến, tạo đặc trưng và nhãn
+cho khung 1D. Tệp trung gian ghi vào \texttt{data/cleaned/<KHUNG>/}, tập sẵn sàng
+cho mô hình ghi vào \texttt{data/processed/<KHUNG>/}; \texttt{cleaning\_summary.csv}
+và \texttt{preprocessing\_summary.csv} lưu số dòng trước--sau.
+
+\begin{lstlisting}[language=bash,numbers=none]
+.venv/bin/python scripts/clean_data.py
+.venv/bin/python scripts/preprocess_data.py
+\end{lstlisting}
+
+\textbf{Mô hình ban đầu (mỗi mã một mô hình).} Huấn luyện walk-forward, vẽ các hình
+phân tích, chạy các biến thể cải tiến và so sánh ứng viên
+(Mục~\ref{sec:ketqua} đến~\ref{sec:caitien}). Kết quả ghi vào \texttt{results/1D/}.
+
+\begin{lstlisting}[language=bash,numbers=none]
+.venv/bin/python scripts/train_models.py
+.venv/bin/python scripts/analyze_results.py
+.venv/bin/python scripts/tune_models.py
+.venv/bin/python scripts/select_final_model.py
+\end{lstlisting}
+
+\textbf{Mô hình chính (gộp 19 mã, \texttt{ensemble3}).} Dựng dữ liệu gộp, chạy
+walk-forward, backtest, vẽ hình so sánh và huấn luyện gói mô hình triển khai. Kết
+quả ghi vào \texttt{results/research/} và \texttt{models/ensemble3\_pooled\_1D/}.
+XGBoost mặc định chạy trên GPU; thêm \texttt{--no-gpu} cho
+\texttt{train\_final\_model.py} nếu không có GPU.
+
+\begin{lstlisting}[language=bash,numbers=none]
+.venv/bin/python scripts/panel_data.py
+.venv/bin/python scripts/panel_experiments.py --name pooled_abs_full \
+    --mode pooled --label abs --features full
+.venv/bin/python scripts/final_backtest.py
+.venv/bin/python scripts/plot_improvements.py
+.venv/bin/python scripts/train_final_model.py
+\end{lstlisting}
+
+\textbf{Dự đoán hằng ngày và ứng dụng demo.} Chạy sau 15:05 (giờ Việt Nam) để lấy
+nến ngày đã đóng; nhật ký dự đoán ghi vào \texttt{results/live/}. Backend
+FastAPI và giao diện web chạy bằng \texttt{make api} và \texttt{make web}.
+
+\begin{lstlisting}[language=bash,numbers=none]
+.venv/bin/python scripts/predict_daily.py --crawl
+make api
+make web
+\end{lstlisting}
 \end{document}

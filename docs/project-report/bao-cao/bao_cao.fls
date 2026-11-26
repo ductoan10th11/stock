@@ -378,6 +378,10 @@ INPUT ./images/f1_by_year.png
 INPUT ./images/f1_by_year.png
 INPUT ./images/feature_importance.png
 INPUT ./images/feature_importance.png
+INPUT ./images/learning_curve.png
+INPUT ./images/learning_curve.png
+INPUT ./images/model_comparison.png
+INPUT ./images/model_comparison.png
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty

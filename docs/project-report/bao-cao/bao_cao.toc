@@ -3,7 +3,7 @@
 \contentsline {chapter}{LỜI CẢM ƠN}{iii}{section*.5}%
 \contentsline {chapter}{DANH MỤC HÌNH ẢNH}{vii}{chapter*.7}%
 \contentsline {chapter}{DANH MỤC BẢNG}{viii}{chapter*.8}%
-\contentsline {chapter}{DANH MỤC TỪ VIẾT TẮT}{ix}{section*.10}%
+\contentsline {chapter}{DANH MỤC TỪ VIẾT TẮT}{x}{section*.10}%
 \contentsline {chapter}{MỞ ĐẦU}{1}{section*.12}%
 \contentsline {chapter}{\numberline {1}Tổng quan về học máy và bài toán dự đoán xu hướng giá cổ phiếu}{3}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Giới thiệu bài toán}{3}{section.1.1}%
@@ -54,17 +54,17 @@
 \contentsline {section}{\numberline {3.8}Tối ưu hóa và cải tiến mô hình}{36}{section.3.8}%
 \contentsline {subsection}{\numberline {3.8.1}Phân tích hạn chế của mô hình ban đầu}{36}{subsection.3.8.1}%
 \contentsline {subsection}{\numberline {3.8.2}Cải tiến dữ liệu và đặc trưng}{37}{subsection.3.8.2}%
-\contentsline {subsection}{\numberline {3.8.3}Thử nghiệm thuật toán hoặc cấu hình khác}{37}{subsection.3.8.3}%
-\contentsline {subsection}{\numberline {3.8.4}Tối ưu hóa siêu tham số}{37}{subsection.3.8.4}%
-\contentsline {section}{\numberline {3.9}So sánh trước và sau cải tiến}{37}{section.3.9}%
-\contentsline {section}{\numberline {3.10}Khả năng tổng quát hóa và lựa chọn mô hình cuối}{38}{section.3.10}%
-\contentsline {subsection}{\numberline {3.10.1}Khả năng tổng quát hóa}{38}{subsection.3.10.1}%
-\contentsline {subsection}{\numberline {3.10.2}Lựa chọn mô hình cuối cùng}{38}{subsection.3.10.2}%
-\contentsline {section}{\numberline {3.11}Kết luận chương 3}{38}{section.3.11}%
-\contentsline {chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{40}{section*.44}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{41}{chapter*.45}%
+\contentsline {subsection}{\numberline {3.8.3}Thử nghiệm thuật toán hoặc cấu hình khác}{39}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Tối ưu hóa siêu tham số}{41}{subsection.3.8.4}%
+\contentsline {section}{\numberline {3.9}So sánh trước và sau cải tiến}{41}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Khả năng tổng quát hóa và lựa chọn mô hình cuối}{43}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Khả năng tổng quát hóa}{43}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Lựa chọn mô hình cuối cùng}{44}{subsection.3.10.2}%
+\contentsline {section}{\numberline {3.11}Kết luận chương 3}{45}{section.3.11}%
+\contentsline {chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{46}{section*.47}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{48}{chapter*.48}%
 \renewcommand {\tocchapname }{Phụ lục}
-\contentsline {chapter}{\numberline {A}Hướng dẫn cài đặt và chạy chương trình}{43}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Yêu cầu môi trường}{43}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Các bước thực hiện}{43}{section.A.2}%
+\contentsline {chapter}{\numberline {A}Hướng dẫn cài đặt và chạy chương trình}{50}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Yêu cầu môi trường}{50}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Các bước thực hiện}{50}{section.A.2}%
 \contentsfinish 
