@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensemble: kết hợp mô hình | Nhóm 16</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --fg: #151821;
+    --muted: #5c6677;
+    --line: #e2e6ec;
+    --primary: oklch(0.57 0.17 255);
+    --primary-soft: oklch(0.95 0.03 255);
+    --up: #15803d;
+    --down: #b91c1c;
+    --s: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0e1014; }
+  body { font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: var(--fg); line-height: 1.4; }
+
+  .slide {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%) scale(var(--s));
+    background: var(--bg);
+    padding: 60px 80px 70px;
+    display: none; flex-direction: column; gap: 28px;
+  }
+  .slide.active { display: flex; }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 26px;
+    display: flex; justify-content: space-between;
+    font-size: 15px; color: var(--muted);
+  }
+
+  .kicker { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+  h1 { font-size: 88px; line-height: 1; letter-spacing: -.02em; }
+  h2 { font-size: 44px; letter-spacing: -.01em; }
+  h3 { font-size: 26px; }
+  p, li { font-size: 24px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 17px; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; background: var(--primary-soft); padding: 1px 6px; border-radius: 6px; }
+  b { color: var(--primary); }
+
+  .grid { display: grid; gap: 22px; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .card p, .card li { font-size: 20px; }
+  .card .tag { font-size: 15px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: .06em; }
+  .card.hl { border: 2px solid var(--primary); background: var(--primary-soft); }
+  .big-num { font-size: 40px; font-weight: 700; }
+  .callout { background: var(--card); border-left: 6px solid var(--primary); border-radius: 0 12px 12px 0; padding: 18px 24px; font-size: 22px; }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  ul.clean li { padding-left: 34px; position: relative; }
+  ul.clean li::before { content: ""; position: absolute; left: 6px; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
+  ul.pro li::before { background: var(--up); }
+  ul.con li::before { background: var(--down); }
+
+  .flow { display: flex; align-items: center; gap: 18px; }
+  .flow .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 22px; text-align: center; }
+  .flow .box small { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .flow .arrow { font-size: 36px; color: var(--muted); }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .steps li { counter-increment: step; padding-left: 52px; position: relative; font-size: 22px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { padding: 12px 18px; font-size: 21px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #eef1f5; font-size: 17px; font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  td.best { color: var(--primary); font-weight: 700; }
+  tr.base td { color: var(--muted); }
+  tr.sum td { font-weight: 700; background: var(--primary-soft); }
+
+  .title-slide { justify-content: center; gap: 22px; }
+  .title-slide .sub { font-size: 32px; color: var(--muted); max-width: 900px; }
+
+  .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--primary); transition: width .2s; }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; background: #fff; }
+    .slide { display: flex !important; position: relative; left: auto; top: auto; transform: none; break-after: page; }
+    .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide title-slide">
+  <div class="kicker">Học máy · Nhóm 16</div>
+  <h1>Ensemble</h1>
+  <p class="sub">Kết hợp nhiều mô hình để dự đoán xu hướng tăng, giảm của giá cổ phiếu</p>
+  <div class="callout" style="max-width:900px">Mô hình chính: <b>ensemble3</b> = Logistic + Random Forest + XGBoost</div>
+</section>
+
+<section class="slide">
+  <h2>Mô hình đơn lẻ gặp vấn đề gì?</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <span class="tag">Logistic</span>
+      <h3>Quá đơn giản</h3>
+      <p>Chỉ học được quan hệ tuyến tính (bias cao).</p>
+      <p>F1 <span class="big-num">0,322</span><br><span class="muted">thấp hơn đoán ngẫu nhiên (0,324)</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">Random Forest, XGBoost</span>
+      <h3>Học thuộc lòng</h3>
+      <p>Nhớ cả nhiễu của tập huấn luyện (variance cao).</p>
+      <p>F1 train <span class="big-num">1,000</span><br><span class="muted">nhưng trên tập kiểm tra chỉ 0,346</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">Cả ba</span>
+      <h3>Thứ hạng không ổn định</h3>
+      <p>Trước 2025: XGBoost và Random Forest hơn Logistic.</p>
+      <p>Từ 2025: Logistic lại có F1 cao nhất <span class="muted">(0,403)</span>.</p>
+    </div>
+  </div>
+  <div class="callout">Sai số = bias² + variance + nhiễu. Dữ liệu giá đã rất nhiễu, nên chỉ còn cách giảm bias và variance.</div>
+  <div class="footer"><span>Nguồn: docs/train.md mục 11.1 (mỗi mã một mô hình, 4 mã gốc, 101 fold), mục 14.8 (thứ hạng)</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Ý tưởng của ensemble</h2>
+  <p style="font-size:34px;max-width:1050px">Nhiều mô hình khác nhau, mỗi mô hình sai một kiểu. <b>Lấy trung bình</b> thì các lỗi triệt tiêu một phần.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <span class="tag">Điều kiện 1</span>
+      <h3>Mỗi mô hình tốt hơn đoán mò</h3>
+      <p>Gộp nhiều mô hình vô dụng vẫn ra một mô hình vô dụng.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Điều kiện 2</span>
+      <h3>Các mô hình đa dạng</h3>
+      <p>Sai ở những chỗ khác nhau. Năm bản sao của cùng một mô hình không giúp gì.</p>
+    </div>
+  </div>
+  <div class="callout">Giống hỏi ý kiến một hội đồng chuyên gia thay vì tin một người.</div>
+  <div class="footer"><span>Nhóm 16 · Ensemble</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Bốn họ phương pháp ensemble</h2>
+  <div class="grid cols-4" style="flex:1">
+    <div class="card">
+      <span class="tag">Bagging</span>
+      <p>Huấn luyện <b>song song</b> trên các mẫu lấy ngẫu nhiên có hoàn lại, rồi bỏ phiếu.</p>
+      <p class="muted">Giảm: variance</p>
+      <p>Ví dụ: <b>Random Forest</b></p>
+    </div>
+    <div class="card">
+      <span class="tag">Boosting</span>
+      <p>Huấn luyện <b>tuần tự</b>, mô hình sau sửa lỗi của mô hình trước.</p>
+      <p class="muted">Giảm: bias</p>
+      <p>Ví dụ: AdaBoost, <b>XGBoost</b></p>
+    </div>
+    <div class="card hl">
+      <span class="tag">Voting</span>
+      <p>Nhiều mô hình <b>khác loại</b>: bỏ phiếu theo nhãn (hard) hoặc lấy trung bình xác suất (soft).</p>
+      <p class="muted">Giảm: variance, tăng ổn định</p>
+      <p>Ví dụ: <b>ensemble3</b></p>
+    </div>
+    <div class="card">
+      <span class="tag">Stacking</span>
+      <p>Một mô hình <b>meta</b> học cách kết hợp đầu ra của các mô hình con.</p>
+      <p class="muted">Linh hoạt nhất, dễ quá khớp nhất</p>
+      <p>Ví dụ: StackingClassifier</p>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm 16 · Ensemble</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Lựa chọn của nhóm: soft voting</h2>
+  <div class="flow" style="justify-content:center;flex:1">
+    <div class="box">Dữ liệu gộp<br>19 mã<small>53 đặc trưng</small></div>
+    <div class="arrow">→</div>
+    <div class="stack">
+      <div class="box">Logistic<small>tuyến tính</small></div>
+      <div class="box">Random Forest<small>bagging</small></div>
+      <div class="box">XGBoost<small>boosting</small></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box" style="border:2px solid var(--primary);background:var(--primary-soft)">Trung bình<br>xác suất</div>
+    <div class="arrow">→</div>
+    <div class="box"><span style="color:var(--down)">Giảm</span> · Ngang · <span style="color:var(--up)">Tăng</span></div>
+  </div>
+  <div class="callout">ensemble3 = một mô hình tuyến tính + hai ensemble có sẵn, nên có đủ ba cách học khác nhau.</div>
+  <p class="small muted">Gộp mã khác ensemble: gộp mã là cách chia dữ liệu (một mô hình chung cho 19 mã), ensemble là cách kết hợp mô hình.</p>
+  <div class="footer"><span>Nhóm 16 · Ensemble</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Làm thế nào?</h2>
+  <div class="grid cols-2" style="align-items:start">
+    <ol class="steps">
+      <li>Ở mỗi fold walk-forward, huấn luyện 3 mô hình trên cùng tập train.</li>
+      <li>Mỗi mô hình cho 3 xác suất: p(giảm), p(ngang), p(tăng).</li>
+      <li>Lấy trung bình cộng, trọng số bằng nhau.</li>
+      <li>Dự đoán là lớp có xác suất lớn nhất. Điểm xếp hạng mã là p(tăng) − p(giảm).</li>
+    </ol>
+    <div class="stack">
+      <table>
+        <tr><th>Ví dụ minh họa</th><th>Giảm</th><th>Ngang</th><th>Tăng</th></tr>
+        <tr><td>Logistic</td><td>0,30</td><td class="best">0,40</td><td>0,30</td></tr>
+        <tr><td>Random Forest</td><td>0,20</td><td>0,35</td><td class="best">0,45</td></tr>
+        <tr><td>XGBoost</td><td>0,25</td><td>0,30</td><td class="best">0,45</td></tr>
+        <tr class="sum"><td>Trung bình</td><td>0,25</td><td>0,35</td><td style="color:var(--up)">0,40</td></tr>
+      </table>
+      <p class="small">→ Dự đoán <b style="color:var(--up)">Tăng</b>, điểm = 0,40 − 0,25 = 0,15</p>
+    </div>
+  </div>
+  <p class="small muted">Siêu tham số cố định, không tinh chỉnh: Logistic C = 0,1 · Random Forest 300 cây, min_samples_leaf = 50 · XGBoost 300 cây, max_depth = 4, learning_rate = 0,05. Code: <code>scripts/panel_experiments.py</code></p>
+  <div class="footer"><span>Nhóm 16 · Ensemble</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Vì sao chọn soft voting?</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <span class="tag">Bagging, Boosting</span>
+      <p>Đã có sẵn bên trong Random Forest và XGBoost.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Hard voting</span>
+      <p>Chỉ đếm nhãn, bỏ mất độ tin cậy. Ta cần xác suất để xếp hạng 19 mã mỗi ngày.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Stacking</span>
+      <p>Thêm một mô hình phải học, cần thêm dữ liệu riêng. Tín hiệu yếu nên dễ quá khớp.</p>
+    </div>
+    <div class="card hl">
+      <span class="tag">Soft voting, trọng số bằng nhau</span>
+      <p>Không thêm tham số nào phải học, nên không thêm rủi ro quá khớp.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Nhóm 16 · Ensemble</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Kết quả</h2>
+  <table>
+    <tr><th>Mô hình</th><th>F1 macro (dev)</th><th>ROC-AUC (dev)</th><th>F1 macro (xác nhận)</th><th>ROC-AUC (xác nhận)</th></tr>
+    <tr><td><b>ensemble3</b></td><td class="best">0,380</td><td class="best">0,580</td><td>0,401</td><td class="best">0,590</td></tr>
+    <tr><td>XGBoost</td><td>0,378</td><td>0,576</td><td>0,389</td><td>0,583</td></tr>
+    <tr><td>Random Forest</td><td>0,376</td><td>0,577</td><td>0,393</td><td>0,586</td></tr>
+    <tr><td>Logistic</td><td>0,371</td><td>0,567</td><td class="best">0,403</td><td>0,586</td></tr>
+    <tr class="base"><td>Đoán ngẫu nhiên</td><td>0,330</td><td>–</td><td>0,332</td><td>–</td></tr>
+    <tr class="base"><td>Luôn đoán lớp đa số</td><td>0,177</td><td>0,500</td><td>0,170</td><td>0,500</td></tr>
+  </table>
+  <div class="grid cols-2">
+    <div class="callout">ensemble3 đứng đầu 3 trên 4 cột và luôn nằm trong nhóm đầu.</div>
+    <div class="callout">Nhưng chỉ hơn XGBoost 0,002 F1, nhỏ hơn độ lệch chuẩn giữa các fold (khoảng 0,03).</div>
+  </div>
+  <div class="footer"><span>Mô hình gộp 19 mã, 53 đặc trưng. Dev: 20 fold trước 2025. Xác nhận: 6 fold từ 2025. Nguồn: docs/train.md mục 14.8</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Ưu và nhược điểm</h2>
+  <div class="grid cols-2" style="flex:1">
+    <div class="card">
+      <h3 style="color:var(--up)">Ưu điểm</h3>
+      <ul class="clean pro">
+        <li>Đơn giản: chỉ là phép trung bình, không thêm tham số.</li>
+        <li>Ổn định: không phụ thuộc mô hình nào thắng ở giai đoạn nào.</li>
+        <li>Xác suất tốt cho xếp hạng mã: IC 0,109 (dev), 0,102 (xác nhận).</li>
+        <li>Giảm rủi ro chọn nhầm một mô hình duy nhất.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--down)">Nhược điểm</h3>
+      <ul class="clean con">
+        <li>Phải huấn luyện, lưu và chạy 3 mô hình.</li>
+        <li>Khó giải thích hơn một mô hình đơn.</li>
+        <li>Điểm số chỉ nhỉnh hơn XGBoost đơn lẻ một chút.</li>
+        <li>Ba mô hình dùng chung đặc trưng nên lỗi dễ giống nhau, lợi ích đa dạng có giới hạn.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>IC: tương quan hạng giữa điểm dự đoán và lợi suất ngày kế tiếp, trung bình theo ngày</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Kết luận</h2>
+  <ul class="clean" style="gap:22px">
+    <li>Ensemble kết hợp nhiều mô hình để giảm bias và variance. Bốn họ chính: bagging, boosting, voting, stacking.</li>
+    <li>Nhóm chọn <b>soft voting</b> ba mô hình khác loại (<b>ensemble3</b>): đơn giản, ổn định, cho xác suất để xếp hạng mã.</li>
+    <li>Ensemble giúp <b>ổn định</b>, không giúp nhảy vọt. Đòn bẩy chính là <b>gộp 19 mã</b>: IC từ khoảng 0,05 lên 0,105.</li>
+  </ul>
+  <p style="margin-top:auto;font-size:34px;font-weight:600">Cảm ơn thầy cô và các bạn đã lắng nghe.</p>
+  <div class="footer"><span>Nguồn: docs/train.md mục 14.8, 15.3</span><span class="page"></span></div>
+</section>
+
+<div class="progress"></div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")]
+  const progress = document.querySelector(".progress")
+  let current = 0
+
+  slides.forEach((slide, k) => {
+    const page = slide.querySelector(".page")
+    if (page) page.textContent = `${k + 1} / ${slides.length}`
+  })
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n))
+    slides.forEach((slide, k) => slide.classList.toggle("active", k === current))
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`
+    history.replaceState(null, "", `#${current + 1}`)
+  }
+
+  function fit() {
+    document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1280, innerHeight / 720))
+  }
+
+  addEventListener("resize", fit)
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) show(current + 1)
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) show(current - 1)
+    else if (e.key === "Home") show(0)
+    else if (e.key === "End") show(slides.length - 1)
+    else if (e.key === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    else return
+    e.preventDefault()
+  })
+  addEventListener("click", (e) => show(current + (e.clientX > innerWidth / 2 ? 1 : -1)))
+
+  let touchX = 0
+  addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX }, { passive: true })
+  addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchX
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1))
+  })
+
+  fit()
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1)
+</script>
+</body>
+</html>
