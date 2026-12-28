@@ -4,10 +4,16 @@ import type { Meta } from "@/features/meta/types"
 import { describeRules } from "@/features/portfolio/types"
 import { formatDate } from "@/lib/format"
 
-import type { PaperState } from "../types"
+import type { AccountInfo, PaperState } from "../types"
 import { HoldingsCard } from "./holdings-card"
 import { OrdersCard } from "./orders-card"
 import { Overview } from "./overview"
+
+function describeStopLoss({ stop_loss, stop_loss_from, start_date }: AccountInfo): string {
+  if (stop_loss === null) return ""
+  const since = stop_loss_from && stop_loss_from > start_date ? ` (áp dụng sau phiên ${formatDate(stop_loss_from)})` : ""
+  return `, cắt lỗ ${Math.round(stop_loss * 100)}%${since}`
+}
 
 export function AccountOverview({ meta, state }: { meta: Meta; state: PaperState }) {
   const account = state.account!
@@ -17,6 +23,7 @@ export function AccountOverview({ meta, state }: { meta: Meta; state: PaperState
     .join(" + ")
   const modelOnly = account.weights.model === 1 && Object.keys(account.weights).length === 1
   const rules = modelOnly ? ` · ${describeRules(account.params)}` : ""
+  const stop = describeStopLoss(account)
   const stale = state.score_ready && state.signal_date! < state.latest_candle!
   return (
     <div className="flex flex-col gap-3 lg:h-full">
@@ -33,7 +40,7 @@ export function AccountOverview({ meta, state }: { meta: Meta; state: PaperState
         </Alert>
       )}
       <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Overview account={account} strategy={strategy + rules} summary={state.summary} equity={state.equity} orders={state.orders} />
+        <Overview account={account} strategy={strategy + rules + stop} summary={state.summary} equity={state.equity} orders={state.orders} />
         <div className="flex min-h-0 flex-col gap-4">
           <HoldingsCard positions={state.positions} summary={state.summary} initialCapital={account.initial_capital} className="lg:max-h-[42%]" />
           <OrdersCard orders={state.orders} ranking={state.ranking} equity={state.summary?.equity ?? account.initial_capital} className="lg:flex-1" />

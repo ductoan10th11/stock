@@ -7,6 +7,8 @@ export type AccountInfo = {
   params: PortfolioParams
   initial_capital: number
   slippage_bps: number
+  stop_loss: number | null
+  stop_loss_from: string | null
   start_date: string
   last_date: string
 }
@@ -39,6 +41,7 @@ export type Trade = {
   price: number
   value: number
   fee: number
+  reason: "stop_loss" | null
   entry_price: number | null
   entry_value: number | null
   pnl: number | null
@@ -66,6 +69,7 @@ export type CreateAccountRequest = {
   blend_weights: Record<string, number>
   capital: number
   slippage_bps: number
+  stop_loss: number | null
   params: PortfolioParams
   replay?: boolean
 }

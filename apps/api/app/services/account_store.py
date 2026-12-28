@@ -9,7 +9,7 @@ from contextlib import closing
 
 from app.db import connect
 
-TRADE_COLUMNS = ("date", "symbol", "side", "shares", "price", "value", "fee")
+TRADE_COLUMNS = ("date", "symbol", "side", "shares", "price", "value", "fee", "reason")
 EQUITY_COLUMNS = ("date", "cash", "value", "equity")
 
 
@@ -25,7 +25,7 @@ def load_account(account_id: int | None = None) -> dict | None:
             "id": row["id"], "replay": bool(row["replay"]), "weights": json.loads(row["weights"]), "slippage_bps": row["slippage_bps"],
             "params": {name: row[name] for name in ("top_fraction", "buffer", "min_hold", "min_score", "sizing", "sell_score")},
             "initial_capital": row["initial_capital"], "start_date": row["start_date"], "last_date": row["last_date"],
-            "cash": row["cash"],
+            "cash": row["cash"], "stop_loss": row["stop_loss"], "stop_loss_from": row["stop_loss_from"],
             "positions": {r["symbol"]: {"shares": r["shares"], "held": r["held"], "cost": r["cost"]}
                           for r in db.execute("SELECT symbol, shares, held, cost FROM position WHERE account_id = ?", key)},
             "trades": [dict(r) for r in db.execute(
@@ -42,10 +42,12 @@ def save_account(account: dict) -> None:
             params = account["params"]
             account["id"] = db.execute(
                 "INSERT INTO account (weights, top_fraction, buffer, min_hold, min_score, sizing, sell_score, slippage_bps,"
-                " initial_capital, start_date, last_date, cash, replay) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " initial_capital, start_date, last_date, cash, replay, stop_loss, stop_loss_from)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (json.dumps(account["weights"]), params["top_fraction"], params["buffer"], params["min_hold"],
                  params["min_score"], params["sizing"], params["sell_score"], account["slippage_bps"], account["initial_capital"], account["start_date"],
-                 account["last_date"], account["cash"], int(account.get("replay", False))),
+                 account["last_date"], account["cash"], int(account.get("replay", False)),
+                 account["stop_loss"], account["stop_loss_from"]),
             ).lastrowid
         else:
             db.execute("UPDATE account SET last_date = ?, cash = ? WHERE id = ?",
@@ -57,7 +59,13 @@ def save_account(account: dict) -> None:
         for table, columns, rows in (("trade", TRADE_COLUMNS, account["trades"]), ("equity", EQUITY_COLUMNS, account["equity"])):
             saved = db.execute(f"SELECT COUNT(*) FROM {table} WHERE account_id = ?", (key,)).fetchone()[0]
             db.executemany(f"INSERT INTO {table} (account_id, {', '.join(columns)}) VALUES (?{', ?' * len(columns)})",
-                           [(key, *(row[column] for column in columns)) for row in rows[saved:]])
+                           [(key, *(row.get(column) for column in columns)) for row in rows[saved:]])
+
+
+def set_stop_loss(account_id: int, stop_loss: float | None) -> None:
+    """Applies to sessions after the last processed one, so past trades never change."""
+    with closing(connect()) as db, db:
+        db.execute("UPDATE account SET stop_loss = ?, stop_loss_from = last_date WHERE id = ?", (stop_loss, account_id))
 
 
 def delete_account(account_id: int) -> None:

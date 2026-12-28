@@ -12,6 +12,7 @@ class PaperCreateRequest(BaseModel):
     blend_weights: dict[str, float] = Field(default_factory=dict)
     capital: float = Field(1e9, ge=1e7, le=1e11)
     slippage_bps: float = Field(10.0, ge=0, le=50)
+    stop_loss: float | None = Field(None, ge=0.03, le=0.3)
     params: PortfolioParams = Field(default_factory=PortfolioParams)
     replay: bool = False
 
@@ -30,6 +31,8 @@ class AccountInfo(BaseModel):
     slippage_bps: float
     start_date: str
     last_date: str
+    stop_loss: float | None = None
+    stop_loss_from: str | None = None
 
 
 class Summary(BaseModel):
@@ -82,6 +85,7 @@ class Trade(BaseModel):
     price: float
     value: float
     fee: float
+    reason: str | None = None
     entry_price: float | None = None
     entry_value: float | None = None
     pnl: float | None = None

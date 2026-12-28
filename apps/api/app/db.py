@@ -81,6 +81,11 @@ MIGRATIONS = [
         decided_at TEXT
     ) WITHOUT ROWID;
     """,
+    """
+    ALTER TABLE account ADD COLUMN stop_loss REAL;
+    ALTER TABLE account ADD COLUMN stop_loss_from TEXT;
+    ALTER TABLE trade ADD COLUMN reason TEXT;
+    """,
 ]
 
 

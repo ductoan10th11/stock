@@ -1,9 +1,6 @@
 services:
   api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    image: stock-api
+    image: python:3.14-slim
     container_name: stock-api
     restart: unless-stopped
     user: "${APP_UID:-1000}:${APP_GID:-1000}"
@@ -11,17 +8,25 @@ services:
     memswap_limit: 1g
     cpus: 2
     pids_limit: 256
+    working_dir: /app/apps/api
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
     env_file:
       - path: apps/api/.env
         required: false
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     volumes:
+      - ./.build/python:/deps:ro
+      - ./apps/api:/app/apps/api:ro
+      - ./scripts:/app/scripts:ro
       - ./data:/app/data
       - ./results:/app/results
       - ./models:/app/models:ro
     environment:
       TZ: Asia/Ho_Chi_Minh
+      PYTHONPATH: /deps
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
       interval: 30s
@@ -31,10 +36,7 @@ services:
 
   notebook:
     profiles: ["notebook"]
-    build:
-      context: .
-      dockerfile: notebooks/Dockerfile
-    image: stock-notebook
+    image: python:3.14-slim
     container_name: stock-notebook
     restart: unless-stopped
     user: "${APP_UID:-1000}:${APP_GID:-1000}"
@@ -53,6 +55,7 @@ services:
     ports:
       - "127.0.0.1:${NOTEBOOK_PORT:-8888}:8888"
     volumes:
+      - ./.build/python:/deps:ro
       - ./notebooks:/app/notebooks
       - ./scripts:/app/scripts:ro
       - ./data:/app/data:ro
@@ -60,13 +63,20 @@ services:
       - ./models:/app/models:ro
     environment:
       TZ: Asia/Ho_Chi_Minh
+      PYTHONPATH: /deps
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOME: /tmp
+      JUPYTER_PATH: /deps/share/jupyter
+      JUPYTER_CONFIG_PATH: /deps/etc/jupyter
+      JUPYTERLAB_DIR: /deps/share/jupyter/lab
     secrets:
       - jupyter_password_hash
     command:
       - sh
       - -c
       - >-
-        exec jupyter notebook --no-browser
+        exec python -m notebook --no-browser
         --ServerApp.ip=0.0.0.0
         --ServerApp.port=8888
         --ServerApp.root_dir=/app/notebooks

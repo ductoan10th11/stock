@@ -28,7 +28,8 @@ REPLAY_SESSIONS = 5
 def account_info(account: dict) -> AccountInfo:
     return AccountInfo(
         id=account["id"], replay=account["replay"], weights=account["weights"], params=PortfolioParams(**account["params"]), initial_capital=account["initial_capital"],
-        slippage_bps=account["slippage_bps"], start_date=account["start_date"], last_date=account["last_date"],
+        slippage_bps=account["slippage_bps"], stop_loss=account["stop_loss"], stop_loss_from=account["stop_loss_from"],
+        start_date=account["start_date"], last_date=account["last_date"],
     )
 
 
@@ -117,11 +118,11 @@ def create_account(request: PaperCreateRequest) -> None:
         params = request.params.to_engine()
         params = params if weights == {MODEL: 1.0} else plain(params)
         if not request.replay:
-            save_account(new_account(weights, params, request.capital, str(latest.date()), request.slippage_bps))
+            save_account(new_account(weights, params, request.capital, str(latest.date()), request.slippage_bps, request.stop_loss))
             return
         start = prices.close.index[-REPLAY_SESSIONS - 1]
         score_recent(REPLAY_SESSIONS + 3)
-        account = new_account(weights, params, request.capital, str(start.date()), request.slippage_bps)
+        account = new_account(weights, params, request.capital, str(start.date()), request.slippage_bps, request.stop_loss)
         account["replay"] = True
         advance(account, live_score(cached_universe(), weights, in_sample=True), cached_prices())
         save_account(account)

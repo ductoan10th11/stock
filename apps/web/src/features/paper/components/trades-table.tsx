@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 import type { Trade } from "../types"
 
-const COLUMNS = ["date", "symbol", "side", "shares", "price", "value", "fee", "entry_price", "entry_value", "pnl", "pnl_pct"] as const
+const COLUMNS = ["date", "symbol", "side", "shares", "price", "value", "fee", "entry_price", "entry_value", "pnl", "pnl_pct", "reason"] as const
 
 function downloadCsv(trades: Trade[]) {
   const lines = [COLUMNS.join(","), ...trades.map((trade) => COLUMNS.map((column) => trade[column] ?? "").join(","))]
@@ -69,7 +69,7 @@ export function TradesTable({ trades: all }: { trades: Trade[] }) {
               <TableCell>{trade.date}</TableCell>
               <TableCell className="font-medium">{trade.symbol}</TableCell>
               <TableCell>
-                <Badge variant={trade.side === "buy" ? "default" : "destructive"}>{trade.side === "buy" ? "Mua" : "Bán"}</Badge>
+                <Badge variant={trade.side === "buy" ? "default" : "destructive"}>{trade.side === "buy" ? "Mua" : trade.reason === "stop_loss" ? "Cắt lỗ" : "Bán"}</Badge>
               </TableCell>
               <TableCell className="text-right tabular-nums">{formatNumber(trade.shares)}</TableCell>
               <TableCell className="text-right tabular-nums">

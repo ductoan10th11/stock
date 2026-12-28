@@ -27,6 +27,7 @@ export function CreateAccountForm({ meta, state }: Props) {
   const [capital, setCapital] = useState(1_000_000_000)
   const [portfolio, setPortfolio] = useState(() => defaultPortfolio(2))
   const [slippage, setSlippage] = useState(10)
+  const [stopLoss, setStopLoss] = useState(10)
   const [replay, setReplay] = useState(false)
   const create = useCreateAccount()
 
@@ -89,6 +90,16 @@ export function CreateAccountForm({ meta, state }: Props) {
         <CollapsibleSection title="Cài đặt danh mục nâng cao">
           <PortfolioFields value={portfolio} onChange={setPortfolio} modelApplies={strategy === "model"} />
           <SliderField
+            label="Cắt lỗ khi giảm so với giá mua"
+            value={stopLoss}
+            onChange={setStopLoss}
+            min={0}
+            max={20}
+            step={5}
+            format={(v) => (v ? `${v}%` : "Tắt")}
+            help="Giá đóng cửa giảm quá mức này thì bán ở giá mở cửa phiên sau và nghỉ mua lại mã đó 5 phiên. Mức quá chặt (5%) bán nhầm nhiều và cho kết quả kém trong thử nghiệm."
+          />
+          <SliderField
             label="Trượt giá mỗi chiều (bps)"
             value={slippage}
             onChange={setSlippage}
@@ -115,7 +126,7 @@ export function CreateAccountForm({ meta, state }: Props) {
         <Button
           disabled={problem !== null || create.isPending}
           onClick={() =>
-            create.mutate({ strategy, blend_weights: strategy === "blend" ? blendWeights : {}, capital, slippage_bps: slippage, params: toPortfolioParams(portfolio), replay })
+            create.mutate({ strategy, blend_weights: strategy === "blend" ? blendWeights : {}, capital, slippage_bps: slippage, stop_loss: stopLoss ? stopLoss / 100 : null, params: toPortfolioParams(portfolio), replay })
           }
         >
           {create.isPending ? (replay ? "Đang chạy lại..." : "Đang tạo...") : replay && state.replay_start ? `Chạy lại từ phiên ${formatDate(state.replay_start)}` : `Bắt đầu từ phiên ${formatDate(latest)}`}

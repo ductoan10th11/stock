@@ -11,3 +11,4 @@ dist
 secrets/
 .ipynb_checkpoints/
 .env
+.build/
