@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự đoán xu hướng giá cổ phiếu | Nhóm 16</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --fg: #151821;
+    --muted: #5c6677;
+    --line: #e2e6ec;
+    --primary: oklch(0.57 0.17 255);
+    --primary-soft: oklch(0.95 0.03 255);
+    --up: #15803d;
+    --down: #b91c1c;
+    --s: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0e1014; }
+  body { font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: var(--fg); line-height: 1.4; }
+
+  .slide {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%) scale(var(--s));
+    background: var(--bg);
+    padding: 60px 80px 70px;
+    display: none; flex-direction: column; gap: 28px;
+  }
+  .slide.active { display: flex; }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 26px;
+    display: flex; justify-content: space-between;
+    font-size: 15px; color: var(--muted);
+  }
+
+  .kicker { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+  h1 { font-size: 88px; line-height: 1; letter-spacing: -.02em; }
+  h2 { font-size: 44px; letter-spacing: -.01em; }
+  h3 { font-size: 26px; }
+  p, li { font-size: 24px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 17px; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; background: var(--primary-soft); padding: 1px 6px; border-radius: 6px; }
+  b { color: var(--primary); }
+
+  .grid { display: grid; gap: 22px; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .card p, .card li { font-size: 20px; }
+  .card .tag { font-size: 15px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: .06em; }
+  .card.hl { border: 2px solid var(--primary); background: var(--primary-soft); }
+  .big-num { font-size: 40px; font-weight: 700; }
+  .callout { background: var(--card); border-left: 6px solid var(--primary); border-radius: 0 12px 12px 0; padding: 18px 24px; font-size: 22px; }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  ul.clean li { padding-left: 34px; position: relative; }
+  ul.clean li::before { content: ""; position: absolute; left: 6px; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
+  ul.pro li::before { background: var(--up); }
+  ul.con li::before { background: var(--down); }
+
+  .flow { display: flex; align-items: center; gap: 18px; }
+  .flow .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 22px; text-align: center; }
+  .flow .box small { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .flow .arrow { font-size: 36px; color: var(--muted); }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .steps li { counter-increment: step; padding-left: 52px; position: relative; font-size: 22px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { padding: 12px 18px; font-size: 21px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #eef1f5; font-size: 17px; font-weight: 600; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  td.best { color: var(--primary); font-weight: 700; }
+  tr.base td { color: var(--muted); }
+  tr.sum td { font-weight: 700; background: var(--primary-soft); }
+
+  .title-slide { justify-content: center; gap: 22px; }
+  .title-slide .sub { font-size: 32px; color: var(--muted); max-width: 900px; }
+
+  .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--primary); transition: width .2s; }
+
+  .foot-note { font-size: 20px; color: var(--muted); }
+  svg { display: block; }
+  svg text { font-family: inherit; fill: var(--fg); }
+  svg .dim { fill: var(--muted); }
+  .fill { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px; align-items: center; }
+  .lead { font-size: 30px; line-height: 1.35; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat .n { font-size: 56px; font-weight: 700; line-height: 1; }
+  .stat .l { font-size: 20px; color: var(--muted); }
+  .bars { display: flex; flex-direction: column; gap: 34px; width: 100%; }
+  .bars .name { font-size: 24px; font-weight: 600; margin-bottom: 10px; }
+  .bar { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 16px; font-size: 20px; margin-top: 6px; }
+  .bar .track { display: flex; align-items: center; gap: 12px; }
+  .bar i { display: block; height: 24px; border-radius: 0 4px 4px 0; background: #a9b2c0; }
+  .bar.main i { background: var(--primary); }
+  .bar.main { font-weight: 700; }
+  .box.main { border: 2px solid var(--primary) !important; background: var(--primary-soft) !important; }
+  .card .roomy { gap: 32px; margin-top: 14px; }
+  .card .roomy li { font-size: 25px; }
+  .verdicts { width: 100%; }
+  .verdicts .card { padding: 44px 28px; gap: 26px; text-align: center; }
+  .verdicts h3 { color: var(--primary); }
+  .verdicts .big-num { font-size: 46px; line-height: 1.1; white-space: nowrap; }
+  .verdicts .card p { font-size: 24px; }
+  .thanks { justify-content: space-between; padding-bottom: 84px; }
+  .thanks h1 { font-size: 54px; line-height: 1.15; white-space: nowrap; }
+  .thanks .sub { font-size: 28px; color: var(--muted); margin-top: -14px; }
+  .thanks .flow { justify-content: space-between; gap: 10px; }
+  .thanks .demo { justify-content: flex-start; margin-top: 8px; }
+  .demo { display: flex; gap: 18px; justify-content: center; }
+  .demo a { white-space: nowrap; font-size: 20px; font-weight: 600; color: #fff; background: var(--primary); padding: 14px 26px; border-radius: 12px; text-decoration: none; }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; background: #fff; }
+    .slide { display: flex !important; position: relative; left: auto; top: auto; transform: none; break-after: page; }
+    .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide title-slide">
+  <div class="kicker">Học máy · Nhóm 16</div>
+  <h1 style="font-size:76px;line-height:1.08">Dự đoán xu hướng<br>tăng/giảm giá cổ phiếu</h1>
+  <p class="sub">19 mã cổ phiếu Việt Nam · nến ngày · 3 mô hình kết hợp</p>
+  <svg id="cover" width="1120" height="230" aria-hidden="true"></svg>
+</section>
+
+<section class="slide">
+  <h2>Bài toán: phiên tới giá đi đâu?</h2>
+  <div class="split">
+    <svg id="problem" width="660" height="430" role="img" aria-label="Nến ngày của TCB và phiên tới cần dự đoán"></svg>
+    <div class="stack" style="gap:20px">
+      <div class="card"><h3 class="up">▲ Tăng</h3><p>Giá đóng cửa tăng hơn 0,5%</p></div>
+      <div class="card"><h3 class="muted">■ Ngang</h3><p>Thay đổi trong ±0,5%</p></div>
+      <div class="card"><h3 class="down">▼ Giảm</h3><p>Giá đóng cửa giảm hơn 0,5%</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Phân loại 3 lớp. Hình: nến ngày của TCB, 09/2026 đến 23/10/2026</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Dữ liệu: gần 10 năm, 19 mã</h2>
+  <div class="grid cols-4">
+    <div class="stat"><span class="n">19</span><span class="l">mã cổ phiếu</span></div>
+    <div class="stat"><span class="n">45.554</span><span class="l">mẫu (mỗi mã, mỗi ngày)</span></div>
+    <div class="stat"><span class="n">53</span><span class="l">đặc trưng</span></div>
+    <div class="stat"><span class="n">3</span><span class="l">lớp, gần cân bằng</span></div>
+  </div>
+  <div class="fill"><div class="flow">
+    <div class="box">API DNSE<small>giá và khối lượng</small></div><div class="arrow">→</div>
+    <div class="box">Làm sạch<small>gộp ngày trùng, sửa nến lỗi</small></div><div class="arrow">→</div>
+    <div class="box">Tạo đặc trưng<small>chỉ dùng quá khứ</small></div><div class="arrow">→</div>
+    <div class="box main">Gán nhãn<small>theo giá phiên sau</small></div>
+  </div></div>
+  <div>
+    <div style="display:flex;gap:2px;height:46px;color:#fff;font-size:20px;font-weight:600">
+      <div style="flex:34.7;background:var(--down);display:grid;place-items:center;border-radius:6px 0 0 6px">Giảm 34,7%</div>
+      <div style="flex:29.9;background:#5c6677;display:grid;place-items:center">Ngang 29,9%</div>
+      <div style="flex:35.5;background:var(--up);display:grid;place-items:center;border-radius:0 6px 6px 0">Tăng 35,5%</div>
+    </div>
+    <p class="foot-note" style="margin-top:12px">4 mã của đề bài (TCB, CTG, VNM, ACB) và 15 mã bổ sung</p>
+  </div>
+  <div class="footer"><span>Dữ liệu gộp từ 22/02/2017 đến 04/11/2026</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Đặc trưng: mô hình nhìn thấy gì?</h2>
+  <div class="split">
+    <div>
+      <svg id="bands" width="660" height="400" role="img" aria-label="Giá đóng cửa TCB với SMA20 và dải Bollinger"></svg>
+    </div>
+    <ul class="clean" style="gap:22px">
+      <li><b>Xu hướng:</b> SMA, EMA, MACD</li>
+      <li><b>Quá mua, quá bán:</b> RSI, Bollinger</li>
+      <li><b>Biến động:</b> ATR, độ lệch chuẩn</li>
+      <li><b>Khối lượng:</b> so với trung bình 20 phiên</li>
+      <li><b>So với thị trường:</b> thứ hạng trong 19 mã</li>
+    </ul>
+  </div>
+  <div class="callout">Dùng tỷ lệ, không dùng giá thô. Nhờ vậy các mã giá cao, giá thấp so sánh được với nhau.</div>
+  <div class="footer"><span>Hình: giá đóng cửa TCB, 60 phiên đến 23/10/2026 (nghìn đồng)</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Kiểm định: luôn học quá khứ, thi tương lai</h2>
+  <div class="fill"><svg id="wf" width="1120" height="370" role="img" aria-label="Sơ đồ walk-forward với tập train mở rộng dần"></svg></div>
+  <div class="callout">Không xáo trộn dữ liệu. Bỏ 1 ngày giữa train và test để không lộ đáp án.</div>
+  <div class="footer"><span>Walk-forward: train đầu 750 ngày, mỗi khối test 63 ngày, tổng cộng 26 fold. Sơ đồ rút gọn, không theo tỷ lệ</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Mô hình: ba cách học, một kết quả</h2>
+  <div class="fill"><div class="flow">
+    <div class="box">53 đặc trưng<small>của một mã, một ngày</small></div>
+    <div class="arrow">→</div>
+    <div class="stack">
+      <div class="box">Logistic Regression<small>đường thẳng phân chia</small></div>
+      <div class="box">Random Forest<small>nhiều cây bỏ phiếu</small></div>
+      <div class="box">XGBoost<small>cây sau sửa lỗi cây trước</small></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box main">Trung bình<br>xác suất<small>ensemble3</small></div>
+    <div class="arrow">→</div>
+    <div class="stack">
+      <div class="box up">▲ Tăng</div><div class="box muted">■ Ngang</div><div class="box down">▼ Giảm</div>
+    </div>
+  </div></div>
+  <div class="callout">Điểm của mã = xác suất tăng − xác suất giảm. Điểm càng cao, mã càng đáng chọn.</div>
+  <div class="footer"><span>Chi tiết: <a href="../ensemble/" style="color:inherit">slide về ensemble</a></span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Bài học đầu tiên: quá khớp</h2>
+  <div class="split">
+    <div class="bars"><div><div class="name">Logistic</div><div class="bar"><span>Lúc học (train)</span><span class="track"><i style="width:33.5%"></i>0,408</span></div><div class="bar main"><span>Lúc thi (test)</span><span class="track"><i style="width:26.4%"></i>0,322</span></div></div><div><div class="name">Random Forest</div><div class="bar"><span>Lúc học (train)</span><span class="track"><i style="width:82.0%"></i>1,000</span></div><div class="bar main"><span>Lúc thi (test)</span><span class="track"><i style="width:28.5%"></i>0,347</span></div></div><div><div class="name">XGBoost</div><div class="bar"><span>Lúc học (train)</span><span class="track"><i style="width:82.0%"></i>1,000</span></div><div class="bar main"><span>Lúc thi (test)</span><span class="track"><i style="width:28.0%"></i>0,342</span></div></div></div>
+    <div class="stack" style="gap:24px">
+      <p class="lead">Hai mô hình cây <b>thuộc lòng</b> dữ liệu train, nhưng khi thi chỉ nhỉnh hơn đoán ngẫu nhiên (0,324).</p>
+      <div class="card hl"><span class="tag">Cách xử lý</span><p>Giới hạn độ phức tạp của cây</p><p>Gộp 19 mã để học chung</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>F1 macro của mô hình ban đầu: mỗi mã một mô hình, 4 mã của đề bài</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Cải tiến lớn nhất: gộp 19 mã</h2>
+  <div class="split">
+    <div class="bars"><div><div class="name">Trước 2025</div><div class="bar"><span>Mỗi mã riêng</span><span class="track"><i style="width:36.9%"></i>0,054</span></div><div class="bar main"><span>Gộp 19 mã</span><span class="track"><i style="width:74.5%"></i>0,109</span></div></div><div><div class="name">Từ 2025</div><div class="bar"><span>Mỗi mã riêng</span><span class="track"><i style="width:41.0%"></i>0,060</span></div><div class="bar main"><span>Gộp 19 mã</span><span class="track"><i style="width:69.7%"></i>0,102</span></div></div></div>
+    <div class="stack" style="gap:24px">
+      <p class="lead">Một mô hình học chung 19 mã xếp hạng cổ phiếu <b>tốt hơn 1,7 đến 2 lần</b>.</p>
+      <div class="card"><span class="tag">IC là gì?</span><p>Mức khớp giữa thứ hạng dự đoán và thứ hạng lợi suất thật.</p><p class="muted">0 là đoán mò, 1 là hoàn hảo.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>IC xếp hạng theo ngày của ensemble3, cùng 53 đặc trưng</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Kết quả: hơn đoán mò, nhưng không nhiều</h2>
+  <div class="split">
+    <div class="bars"><div><div class="name">Accuracy</div><div style="grid-template-columns:200px 1fr" class="bar main"><span>Mô hình</span><span class="track"><i style="width:48.4%"></i>0,413</span></div><div style="grid-template-columns:200px 1fr" class="bar"><span>Đoán lớp đông nhất</span><span class="track"><i style="width:40.2%"></i>0,343</span></div></div><div><div class="name">F1 macro</div><div style="grid-template-columns:200px 1fr" class="bar main"><span>Mô hình</span><span class="track"><i style="width:47.0%"></i>0,401</span></div><div style="grid-template-columns:200px 1fr" class="bar"><span>Đoán ngẫu nhiên</span><span class="track"><i style="width:38.9%"></i>0,332</span></div></div><div><div class="name">ROC-AUC</div><div style="grid-template-columns:200px 1fr" class="bar main"><span>Mô hình</span><span class="track"><i style="width:69.1%"></i>0,590</span></div><div style="grid-template-columns:200px 1fr" class="bar"><span>Đoán mò</span><span class="track"><i style="width:58.6%"></i>0,500</span></div></div></div>
+    <div class="stack" style="gap:24px">
+      <p class="lead">Cả ba chỉ số đều <b>cao hơn mốc so sánh</b>, trên dữ liệu từ 2025 trở đi.</p>
+      <div class="card"><p>Trước 2025 cũng vậy: F1 0,380 so với 0,330.</p><p class="muted">Ensemble gần ngang từng mô hình đơn, chọn vì ổn định.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>ensemble3 gộp 19 mã, trung bình 6 fold từ 2025. Nguồn: docs/train.md mục 14.8</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Backtest: phí ăn gần hết lợi thế</h2>
+  <div class="fill"><svg id="alpha" width="1120" height="376" role="img" aria-label="Alpha mỗi năm trước và sau phí, kèm khoảng tin cậy 95%"></svg></div>
+  <div class="callout">Trước phí: tín hiệu rõ. Sau phí: khoảng tin cậy chứa 0, nên <b>chưa chứng minh được là có lãi</b>.</div>
+  <div class="footer"><span>Mua 20% mã điểm cao nhất, giữ đến khi tụt hạng. Phí mua 0,15%, bán 0,25%. Khớp giá đóng cửa, chưa tính T+2</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Giới hạn và hướng phát triển</h2>
+  <div class="grid cols-2" style="flex:1;margin-bottom:10px">
+    <div class="card"><h3 class="down">Giới hạn</h3><ul class="clean con roomy">
+      <li>Tín hiệu yếu, giá cổ phiếu rất nhiễu.</li>
+      <li>Tín hiệu chủ yếu là đảo chiều ngắn hạn, mất dần khi giữ lâu.</li>
+      <li>19 mã đều còn niêm yết, nên kết quả có thể lạc quan.</li>
+      <li>Đã thử nhiều cấu hình trên cùng dữ liệu.</li></ul></div>
+    <div class="card"><h3 class="up">Hướng phát triển</h3><ul class="clean pro roomy">
+      <li>Theo dõi paper trading đủ lâu để kiểm chứng trên dữ liệu mới.</li>
+      <li>Tinh chỉnh siêu tham số cho mô hình gộp.</li>
+      <li>Thêm mã, kể cả mã đã hủy niêm yết.</li></ul></div>
+  </div>
+  <div class="footer"><span>Nguồn: docs/train.md mục 17</span><span class="page"></span></div>
+</section>
+
+<section class="slide">
+  <h2>Kết luận</h2>
+  <div class="fill"><div class="grid cols-3 verdicts">
+    <div class="card"><h3>Có tín hiệu</h3><span class="big-num">0,40 &gt; 0,33</span><p>điểm F1 của mô hình so với đoán ngẫu nhiên</p></div>
+    <div class="card"><h3>Gộp mã là then chốt</h3><span class="big-num">1,7–2 lần</span><p>xếp hạng tốt hơn khi học chung 19 mã</p></div>
+    <div class="card"><h3>Chưa chắc có lãi</h3><span class="big-num">50,5% → 9,1%</span><p>alpha mỗi năm, trước và sau khi trừ phí</p></div>
+  </div></div>
+  <div class="footer"><span>F1 và alpha tính từ 2025. Alpha sau phí: khoảng tin cậy 95% từ −17,9% đến +37,0%, vẫn chứa 0</span><span class="page"></span></div>
+</section>
+
+<section class="slide thanks">
+  <h1>Cảm ơn thầy cô và các bạn đã lắng nghe!</h1>
+  <p class="sub">Sản phẩm: web tự chạy sau mỗi phiên giao dịch</p>
+  <div class="flow">
+    <div class="box">15:30<small>thứ Hai đến thứ Sáu</small></div><div class="arrow">→</div>
+    <div class="box">Tải nến mới<small>19 mã</small></div><div class="arrow">→</div>
+    <div class="box main">Chấm điểm<small>bằng ensemble3</small></div><div class="arrow">→</div>
+    <div class="box">Mua bán giả lập<small>không dùng tiền thật</small></div><div class="arrow">→</div>
+    <div class="box">Báo cáo<small>qua Telegram</small></div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><h3>Backtest</h3><p>So mô hình với 7 chiến thuật cổ điển và VN-Index trên dữ liệu quá khứ.</p>
+      <div class="demo"><a href="/" target="_blank" rel="noopener">Mở demo</a></div></div>
+    <div class="card"><h3>Paper Trading</h3><p>Tài khoản giả lập 1 tỷ đồng, kèm dự đoán 19 mã cho phiên tới.</p>
+      <div class="demo"><a href="/paper" target="_blank" rel="noopener">Mở demo</a></div></div>
+  </div>
+  <div class="footer"><span>Nhóm 16 · Học máy</span><span class="page"></span></div>
+</section>
+
+<div class="progress"></div>
+
+<script>
+  const candles = [["2026-07-01",33.55,34.5,33.5,34.3],["2026-07-02",34.35,34.6,33.8,33.85],["2026-07-03",33.95,33.95,33.2,33.6],["2026-07-06",33.6,33.95,33.2,33.75],["2026-07-07",33.75,33.85,33.35,33.85],["2026-07-08",33.85,34.2,33.75,33.75],["2026-07-09",33.55,33.65,33.15,33.15],["2026-07-10",33.15,33.2,32.3,32.4],["2026-07-13",32.25,32.35,31.5,32.35],["2026-07-14",32.15,32.3,31.75,32.2],["2026-07-15",32.05,32.2,31.5,31.5],["2026-07-16",31.3,31.9,30.75,31.9],["2026-07-17",31.9,31.9,31.45,31.45],["2026-07-20",31.4,31.4,29.95,29.95],["2026-07-21",30.0,30.2,29.6,29.8],["2026-07-22",29.9,30.3,29.0,29.0],["2026-07-23",29.05,29.95,28.35,29.25],["2026-07-24",28.9,29.2,28.5,28.6],["2026-07-27",28.7,29.05,28.25,28.25],["2026-07-28",28.15,28.6,27.8,28.5],["2026-07-29",28.15,28.55,28.15,28.4],["2026-07-30",28.6,29.75,28.4,29.3],["2026-07-31",29.55,29.55,28.95,28.95],["2026-08-03",29.15,30.3,29.15,29.95],["2026-08-04",29.9,29.95,29.55,29.65],["2026-08-05",29.9,30.05,29.55,29.65],["2026-08-06",29.7,29.75,29.2,29.2],["2026-08-07",29.15,29.7,28.9,29.7],["2026-08-10",29.7,31.35,29.5,31.35],["2026-08-11",31.15,31.55,30.7,31.0],["2026-08-12",31.0,31.5,30.9,31.5],["2026-08-13",31.5,32.1,31.3,31.7],["2026-08-14",31.7,32.15,31.45,32.0],["2026-08-17",31.85,32.05,31.6,31.8],["2026-08-18",31.85,31.85,30.6,30.85],["2026-08-19",30.65,31.1,30.65,31.0],["2026-08-20",31.2,31.3,30.85,31.0],["2026-08-21",30.8,31.7,30.75,31.65],["2026-08-24",31.65,31.9,31.45,31.45],["2026-08-25",31.45,31.9,31.2,31.3],["2026-08-26",31.25,33.45,31.0,33.45],["2026-08-27",33.5,35.2,33.45,34.1],["2026-08-28",33.35,33.65,32.7,33.4],["2026-09-03",33.1,33.1,32.1,32.1],["2026-09-04",32.2,32.8,32.0,32.6],["2026-09-07",32.6,32.65,31.9,31.9],["2026-09-08",31.9,32.25,31.85,31.95],["2026-09-09",32.0,32.7,32.0,32.4],["2026-09-10",32.2,32.5,32.15,32.4],["2026-09-11",32.2,32.3,31.6,31.6],["2026-09-14",31.45,32.2,31.4,31.85],["2026-09-15",31.85,32.4,31.85,32.2],["2026-09-16",32.4,32.45,31.9,32.45],["2026-09-17",32.2,32.7,32.2,32.65],["2026-09-18",32.8,33.0,31.6,31.6],["2026-09-21",32.0,32.25,31.6,32.25],["2026-09-22",32.2,32.7,32.05,32.3],["2026-09-23",32.25,33.45,32.2,33.15],["2026-09-24",32.75,33.15,32.75,32.95],["2026-09-25",32.9,33.7,32.85,33.25],["2026-09-28",33.2,33.25,32.4,32.85],["2026-09-29",32.55,32.8,32.25,32.6],["2026-09-30",32.8,32.85,32.3,32.55],["2026-10-01",32.75,33.0,32.35,33.0],["2026-10-02",32.8,33.0,32.25,32.25],["2026-10-05",32.15,32.5,31.75,32.5],["2026-10-06",32.3,32.5,31.95,32.45],["2026-10-07",32.35,32.4,31.85,32.3],["2026-10-08",32.15,32.55,31.9,31.9],["2026-10-09",31.85,32.4,31.7,32.35],["2026-10-12",32.3,33.05,32.15,32.6],["2026-10-13",32.55,33.3,32.5,32.95],["2026-10-14",33.25,33.5,32.85,33.0],["2026-10-15",32.95,33.05,32.6,32.9],["2026-10-16",32.9,33.2,32.75,33.2],["2026-10-19",33.3,33.5,32.75,33.25],["2026-10-20",33.3,33.95,33.05,33.95],["2026-10-21",34.0,34.4,33.95,34.4],["2026-10-22",34.4,34.4,33.95,34.15],["2026-10-23",34.05,34.35,33.75,34.2]]
+
+  const vi = (v, d = 0) => v.toFixed(d).replace(".", ",")
+  const scale = (lo, hi, a, b) => (v) => a + ((v - lo) / (hi - lo)) * (b - a)
+  const text = (x, y, s, o = "") => `<text x="${x}" y="${y}" font-size="18" ${o}>${s}</text>`
+
+  function drawCandles(data, x0, x1, y) {
+    const step = (x1 - x0) / data.length
+    return data.map(([, o, h, l, c], k) => {
+      const x = x0 + step * (k + 0.5)
+      const color = c >= o ? "var(--up)" : "var(--down)"
+      const top = y(Math.max(o, c))
+      const height = Math.max(2, y(Math.min(o, c)) - top)
+      return `<g fill="${color}" stroke="${color}"><line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke-width="2"/><rect x="${x - step * 0.32}" y="${top}" width="${step * 0.64}" height="${height}" rx="1.5" stroke="none"/></g>`
+    }).join("")
+  }
+  const priceRange = (data) => [Math.min(...data.map((d) => d[3])), Math.max(...data.map((d) => d[2]))]
+  const put = (id, html) => { document.getElementById(id).innerHTML = html }
+
+  put("cover", drawCandles(candles, 0, 1120, scale(...priceRange(candles), 222, 8)))
+
+  {
+    const data = candles.slice(-28)
+    const y = scale(...priceRange(data), 390, 40)
+    const last = y(data.at(-1)[4])
+    put("problem", drawCandles(data, 0, 520, y)
+      + `<line x1="532" x2="532" y1="20" y2="400" stroke="var(--muted)" stroke-dasharray="5 6"/>`
+      + `<rect x="556" y="${last - 46}" width="78" height="92" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="7 5"/>`
+      + `<text x="595" y="${last + 17}" font-size="48" font-weight="700" text-anchor="middle" style="fill:var(--primary)">?</text>`
+      + text(260, 424, "Đã biết", 'text-anchor="middle" class="dim"') + text(595, 424, "Phiên tới", 'text-anchor="middle" class="dim"'))
+  }
+
+  {
+    const n = 60
+    const start = candles.length - n
+    const pts = candles.slice(start).map((d, k) => {
+      const w = candles.slice(start + k - 19, start + k + 1).map((r) => r[4])
+      const mean = w.reduce((a, b) => a + b) / 20
+      const sd = Math.sqrt(w.reduce((a, b) => a + (b - mean) ** 2, 0) / 19)
+      return { c: d[4], mean, hi: mean + 2 * sd, lo: mean - 2 * sd }
+    })
+    const x = scale(0, n - 1, 44, 545)
+    const y = scale(Math.min(...pts.map((p) => Math.min(p.lo, p.c))), Math.max(...pts.map((p) => Math.max(p.hi, p.c))), 385, 15)
+    const path = (key, list = pts) => list.map((p, k) => `${x(pts.indexOf(p))},${y(p[key])}`).join(" ")
+    const end = pts.at(-1)
+    const ticks = [28, 30, 32, 34, 36].filter((v) => y(v) > 10 && y(v) < 388)
+    put("bands", ticks.map((v) => `<line x1="44" x2="545" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>` + text(32, y(v) + 6, v, 'text-anchor="end" class="dim"')).join("")
+      + `<polygon points="${path("hi")} ${path("lo", [...pts].reverse())}" fill="var(--primary)" opacity=".13"/>`
+      + `<polyline points="${path("mean")}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="8 5"/>`
+      + `<polyline points="${path("c")}" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/>`
+      + text(555, y(end.c) + 6, "Giá", 'font-weight="600"') + text(555, y(end.mean) + 6, "SMA20") + text(555, y(end.lo) + 6, "Bollinger"))
+  }
+
+  {
+    const rows = [["Fold 1", 300], ["Fold 2", 420], ["Fold 3", 540], null, ["Fold 26", 840]]
+    let y = 50
+    let out = text(110, 24, "Quá khứ", 'class="dim"') + text(1110, 24, "Hiện tại", 'class="dim" text-anchor="end"')
+      + `<line x1="195" x2="1025" y1="18" y2="18" stroke="var(--muted)" stroke-width="2"/><path d="M1025 12l12 6-12 6z" fill="var(--muted)"/>`
+    for (const row of rows) {
+      if (!row) { out += text(540, y + 18, "⋯", 'font-size="30" text-anchor="middle" class="dim"'); y += 42; continue }
+      const [name, w] = row
+      out += text(0, y + 34, name, 'font-size="20" font-weight="600"')
+        + `<rect x="110" y="${y}" width="${w}" height="52" rx="6" fill="#cfd6e0"/>` + text(110 + w / 2, y + 33, "Học (train)", 'text-anchor="middle"')
+        + `<rect x="${110 + w + 8}" y="${y}" width="112" height="52" rx="6" fill="var(--primary)"/>`
+        + text(110 + w + 64, y + 33, "Thi (test)", 'text-anchor="middle" style="fill:#fff" font-weight="600"')
+      y += 68
+    }
+    put("wf", out)
+  }
+
+  {
+    const rows = [["Trước 2025", "chưa phí", 40.0, 28.4, 52.2], ["", "sau phí", 0.0, -11.5, 11.9], ["Từ 2025", "chưa phí", 50.5, 22.5, 79.2], ["", "sau phí", 9.1, -17.9, 37.0]]
+    const x = scale(-30, 90, 300, 960)
+    let out = [-20, 0, 20, 40, 60, 80].map((v) => `<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="300" stroke="${v ? "var(--line)" : "var(--fg)"}" stroke-width="${v ? 1 : 2}"/>` + text(x(v), 326, `${v > 0 ? "+" : ""}${String(v).replace("-", "−")}%`, 'text-anchor="middle" class="dim"')).join("")
+    rows.forEach(([period, name, v, lo, hi], k) => {
+      const y = 45 + k * 66 + (k > 1 ? 18 : 0)
+      const color = k % 2 ? "var(--primary)" : "#7d8898"
+      out += text(0, y + 7, period, 'font-size="22" font-weight="700"') + text(150, y + 7, name, 'font-size="21"')
+        + `<line x1="${x(lo)}" x2="${x(hi)}" y1="${y}" y2="${y}" stroke="${color}" stroke-width="5" stroke-linecap="round"/><circle cx="${x(v)}" cy="${y}" r="11" fill="${color}" stroke="var(--bg)" stroke-width="2"/>`
+        + text(985, y + 8, `${v > 0 ? "+" : ""}${vi(v, 1)}%`, 'font-size="24" font-weight="700"')
+    })
+    put("alpha", out + text(630, 362, "Alpha mỗi năm so với trung bình 19 mã (chấm: giá trị, thanh: khoảng tin cậy 95%)", 'text-anchor="middle" class="dim"'))
+  }
+
+  const slides = [...document.querySelectorAll(".slide")]
+  const progress = document.querySelector(".progress")
+  let current = 0
+
+  slides.forEach((slide, k) => {
+    const page = slide.querySelector(".page")
+    if (page) page.textContent = `${k + 1} / ${slides.length}`
+  })
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n))
+    slides.forEach((slide, k) => slide.classList.toggle("active", k === current))
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`
+    history.replaceState(null, "", `#${current + 1}`)
+  }
+
+  function fit() {
+    document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1280, innerHeight / 720))
+  }
+
+  addEventListener("resize", fit)
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) show(current + 1)
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) show(current - 1)
+    else if (e.key === "Home") show(0)
+    else if (e.key === "End") show(slides.length - 1)
+    else if (e.key === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    else return
+    e.preventDefault()
+  })
+  addEventListener("click", (e) => e.target.closest("a") || show(current + (e.clientX > innerWidth / 2 ? 1 : -1)))
+
+  let touchX = 0
+  addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX }, { passive: true })
+  addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchX
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1))
+  })
+
+  fit()
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1)
+</script>
+</body>
+</html>
